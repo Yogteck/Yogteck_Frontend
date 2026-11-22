@@ -32,13 +32,13 @@ export const CLIENTS_DATA: ClientItem[] = [
   },
   {
     id: 'yogcart',
-    name: 'Yogcart',
-    shortName: 'Yogcart',
+    name: 'YogKart',
+    shortName: 'YogKart',
     category: 'Consumer & Retail E-Commerce',
-    initials: 'YC',
+    initials: 'YK',
     accentColor: '#B4654A',
-    website: 'https://yogcart.com',
-    description: 'High-speed omnichannel e-commerce storefront & mobile app with multi-warehouse inventory, instant payment checkout, and live delivery tracking (yogcart.com).'
+    website: 'https://yogkart.com',
+    description: 'High-speed omnichannel e-commerce storefront & mobile app with multi-warehouse inventory, instant payment checkout, and live delivery tracking (yogkart.com).'
   },
   {
     id: 'healthandyoga',
@@ -77,8 +77,8 @@ export const CLIENTS_DATA: ClientItem[] = [
     category: 'Healthcare & E-Commerce',
     initials: 'YK',
     accentColor: '#2F7BFF',
-    website: 'https://yogcart.com',
-    description: 'Scalable e-commerce and health wellness platform serving verified healthcare products pan-India (yogcart.com).'
+    website: 'https://yogkart.com',
+    description: 'Scalable e-commerce and health wellness platform serving verified healthcare products pan-India (yogkart.com).'
   },
   {
     id: 'techno-racks',

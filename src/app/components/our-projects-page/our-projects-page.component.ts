@@ -81,7 +81,7 @@ export class OurProjectsPageComponent implements OnInit, OnDestroy {
     });
     this.metaService.updateTag({
       name: 'keywords',
-      content: 'Yogteck projects, IT company portfolio Kanpur, Yogcart, MMR Constructions, SoulGenie, HealthAndYoga, techAshvik, Akash Racks, live software projects'
+      content: 'Yogteck projects, IT company portfolio Kanpur, YogKart, MMR Constructions, SoulGenie, HealthAndYoga, techAshvik, Akash Racks, live software projects'
     });
     this.metaService.updateTag({
       property: 'og:title',

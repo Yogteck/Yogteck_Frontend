@@ -19,11 +19,11 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'YogKart Natural Wellness & E-Commerce Storefront',
     category: 'ecommerce',
     categoryLabel: 'E-Commerce Platform',
-    client: 'YogKart (yogcart.com)',
-    website: 'https://yogcart.com',
+    client: 'YogKart (yogkart.com)',
+    website: 'https://yogkart.com',
     summary: 'High-speed consumer e-commerce storefront & mobile app featuring multi-warehouse inventory, real-time cart sync, Razorpay/UPI checkout, automated tax invoicing, and live WhatsApp delivery alerts.',
     metrics: 'Multi-Warehouse Inventory & Instant Checkout',
-    tags: ['yogcart.com', 'Mobile App', 'Payment Gateway', 'Live Tracking'],
+    tags: ['yogkart.com', 'Mobile App', 'Payment Gateway', 'Live Tracking'],
     gradient: 'linear-gradient(135deg, #18221B 0%, #35473B 100%)',
     icon: 'cart',
     image: '/assets/images/projects/yogkart-storefront.jpg'
@@ -86,17 +86,17 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     id: 'proj-techashvik',
-    title: 'techAshvik WhatsApp Marketing & OTP Automation Tool',
+    title: 'techAshvik Custom IT Solutions & WhatsApp Automation',
     category: 'marketing',
-    categoryLabel: 'WhatsApp Marketing & OTP Platform',
+    categoryLabel: 'Custom IT & WhatsApp Platform',
     client: 'techAshvik (techashvik.com)',
     website: 'https://techashvik.com',
-    summary: 'Cloud-based WhatsApp marketing tool engineered for high-throughput bulk campaigns, verified transactional WhatsApp OTP delivery APIs, automated customer engagement flows, and real-time delivery reporting.',
-    metrics: 'High-Speed WhatsApp Marketing & OTP API',
-    tags: ['techashvik.com', 'WhatsApp Marketing', 'WhatsApp OTP', 'API Gateway', 'Marketing Automation'],
+    summary: 'Cloud-based custom IT and WhatsApp marketing tool engineered for high-throughput bulk campaigns, verified transactional WhatsApp OTP delivery APIs, automated customer engagement flows, and real-time delivery reporting.',
+    metrics: 'Tailored IT Solutions & High-Speed WhatsApp API',
+    tags: ['techashvik.com', 'Custom IT', 'WhatsApp Marketing', 'WhatsApp OTP', 'API Gateway'],
     gradient: 'linear-gradient(135deg, #064E3B 0%, #059669 100%)',
     icon: 'chat',
-    image: '/assets/images/projects/techashvik.svg'
+    image: '/assets/images/projects/techashvik.png'
   },
   {
     id: 'proj-healthandyoga',

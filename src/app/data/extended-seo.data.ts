@@ -333,27 +333,27 @@ export const CLIENTS_CASE_STUDIES_DATA: Record<string, ClientCaseStudyData> = {
   'yogcart': {
     id: 'yogcart',
     clientId: 'yogcart',
-    companyName: 'Yogcart',
-    shortName: 'Yogcart',
-    metaTitle: 'Yogcart Case Study | Omnichannel E-Commerce & Mobile App | YogTeck',
-    metaDescription: 'See how YogTeck engineered the high-speed consumer & healthcare e-commerce storefront & mobile app for Yogcart (yogcart.com).',
-    h1: 'Yogcart Omnichannel E-Commerce & Mobile App Case Study',
+    companyName: 'YogKart',
+    shortName: 'YogKart',
+    metaTitle: 'YogKart Case Study | Omnichannel E-Commerce & Mobile App | YogTeck',
+    metaDescription: 'See how YogTeck engineered the high-speed consumer & healthcare e-commerce storefront & mobile app for YogKart (yogkart.com).',
+    h1: 'YogKart Omnichannel E-Commerce & Mobile App Case Study',
     industry: 'Consumer & Retail E-Commerce',
     accentColor: '#B4654A',
-    summary: 'High-speed omnichannel e-commerce storefront & mobile app with multi-warehouse inventory, instant payment checkout, and live delivery tracking (yogcart.com).',
-    clientOverview: 'Yogcart is an omnichannel consumer & healthcare retail brand serving thousands of active shoppers with fast deliveries and verified quality products (yogcart.com). They partnered with YogTeck to engineer their web storefront and mobile shopping app.',
+    summary: 'High-speed omnichannel e-commerce storefront & mobile app with multi-warehouse inventory, instant payment checkout, and live delivery tracking (yogkart.com).',
+    clientOverview: 'YogKart is an omnichannel consumer & healthcare retail brand serving thousands of active shoppers with fast deliveries and verified quality products (yogkart.com). They partnered with YogTeck to engineer their web storefront and mobile shopping app.',
     challengeSolved: 'Handling high concurrent shopper traffic during seasonal sales, synchronizing multi-warehouse inventory without double-selling, and delivering an instant 10-second checkout experience with UPI, credit cards, and COD.',
     solutionDelivered: 'YogTeck architected a headless e-commerce ecosystem featuring a blazing-fast Angular storefront, native-feel mobile app, Razorpay payment gateway integration, automated GST tax invoice generation, and real-time WhatsApp order tracking updates.',
     verifiedMetrics: [
-      'Sub-Second Product Search & Instant Cart Sync (yogcart.com)',
+      'Sub-Second Product Search & Instant Cart Sync (yogkart.com)',
       'Multi-Warehouse Real-Time Inventory Control',
       'Seamless UPI, Card & COD Payment Processing',
       'Automated Delivery Tracking via WhatsApp Webhooks'
     ],
     ownerPlaceholders: [],
-    tags: ['E-Commerce', 'yogcart.com', 'Mobile App', 'Payment Gateway', 'Inventory Sync'],
+    tags: ['E-Commerce', 'yogkart.com', 'Mobile App', 'Payment Gateway', 'Inventory Sync'],
     faqs: [
-      { question: 'How is payment handled on yogcart.com?', answer: 'The store supports instant UPI payments, all major debit/credit cards, netbanking, and Cash on Delivery with OTP verification.' },
+      { question: 'How is payment handled on yogkart.com?', answer: 'The store supports instant UPI payments, all major debit/credit cards, netbanking, and Cash on Delivery with OTP verification.' },
       { question: 'How are orders tracked?', answer: 'Customers receive instant SMS and WhatsApp notifications with live tracking links generated through logistics API integrations.' }
     ]
   },

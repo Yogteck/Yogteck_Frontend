@@ -106,11 +106,11 @@ export const PROJECTS_DATA: ProjectItem[] = [
     client: 'HealthAndYoga (healthandyoga.com)',
     website: 'https://healthandyoga.com',
     summary: 'Worldwide holistic healthcare, yoga wellness supplies & ayurvedic e-commerce portal with multi-currency payment processing, automated international freight calculations, and auto AWB dispatch.',
-    metrics: 'Global Multi-Currency Checkout & Shipping',
+    metrics: '24+ Years Journey & 2.5M+ Products Sold',
     tags: ['healthandyoga.com', 'Global Commerce', 'Multi-Currency', 'Automated Logistics'],
     gradient: 'linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%)',
     icon: 'cart',
-    image: '/assets/images/projects/healthandyoga.svg'
+    image: '/assets/images/projects/healthandyoga-storefront.jpg'
   },
   {
     id: 'proj-soulgenie',
@@ -120,10 +120,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     client: 'SoulGenie (soulgenie.com)',
     website: 'https://soulgenie.com',
     summary: 'Worldwide physical wellness, medical equipment & health supplies export e-commerce architecture engineered for tiered B2B wholesale pricing, international compliance, and secure cross-border payments.',
-    metrics: 'Worldwide B2B & D2C Export Sales',
+    metrics: 'Serving 2000+ Wellness Centers Worldwide',
     tags: ['soulgenie.com', 'Cross-Border Commerce', 'Tiered Wholesale', 'Customs Docs'],
     gradient: 'linear-gradient(135deg, #4C1D95 0%, #7C3AED 100%)',
     icon: 'cart',
-    image: '/assets/images/projects/soulgenie.svg'
+    image: '/assets/images/projects/soulgenie-storefront.jpg'
   }
 ];

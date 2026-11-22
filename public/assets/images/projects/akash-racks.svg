@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="arBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F6F2" />
+      <stop offset="100%" stop-color="#ECE8DE" />
+    </linearGradient>
+    <linearGradient id="arHero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B261F" />
+      <stop offset="100%" stop-color="#2C3D32" />
+    </linearGradient>
+    <linearGradient id="arBtn" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B4654A" />
+      <stop offset="100%" stop-color="#CA775E" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="750" fill="url(#arBg)" />
+
+  <!-- Top Announcement -->
+  <rect width="1200" height="38" fill="#18221B" />
+  <text x="600" y="24" fill="#DCD7CD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+    🏭 Premium Retail Display Racks &amp; Commercial Mall Storage Systems | Direct Factory Pricing
+  </text>
+
+  <!-- Header -->
+  <rect y="38" width="1200" height="82" fill="#FAF8F5" stroke="#DCD7CD" stroke-width="1" />
+  
+  <rect x="60" y="58" width="42" height="42" rx="6" fill="#18221B" />
+  <path d="M68 68 H94 V72 H68 Z M68 76 H94 V80 H68 Z M68 84 H94 V88 H68 Z" fill="#B4654A" />
+  
+  <text x="115" y="86" fill="#18221B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="900">
+    Akash Racks<tspan fill="#B4654A">.yogteck.com</tspan>
+  </text>
+
+  <!-- Header Nav -->
+  <text x="560" y="85" fill="#1F2922" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600">Supermarket Racks</text>
+  <text x="730" y="85" fill="#1F2922" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600">Mall Displays</text>
+  <text x="860" y="85" fill="#1F2922" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600">Warehouse Heavy Racks</text>
+
+  <rect x="1010" y="60" width="145" height="38" rx="4" fill="#B4654A" />
+  <text x="1082" y="84" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Request RFQ</text>
+
+  <!-- Hero Section -->
+  <g transform="translate(40, 140)">
+    <rect width="1120" height="380" rx="8" fill="url(#arHero)" />
+
+    <rect x="50" y="45" width="280" height="28" rx="14" fill="rgba(150, 168, 150, 0.25)" />
+    <text x="65" y="64" fill="#96A896" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1">
+      MALL &amp; STORE RACKS INSTALLATION
+    </text>
+
+    <text x="50" y="130" fill="#FAF8F5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="42" font-weight="800">
+      Heavy-Duty Supermarket &amp;
+    </text>
+    <text x="50" y="180" fill="#FAF8F5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="42" font-weight="800">
+      Shopping Mall Display Racks
+    </text>
+
+    <text x="50" y="225" fill="#C8D6CD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16">
+      End-to-end retail store planning, modular display shelving, powder-coated steel finish &amp; pan-India installation.
+    </text>
+
+    <rect x="50" y="275" width="220" height="48" rx="4" fill="url(#arBtn)" />
+    <text x="160" y="305" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Download Rack Catalog</text>
+
+    <rect x="285" y="275" width="210" height="48" rx="4" fill="transparent" stroke="#FAF8F5" stroke-width="1.5" />
+    <text x="390" y="305" fill="#FAF8F5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Store Layout Estimation</text>
+
+    <!-- Right Side Dashboard Box -->
+    <g transform="translate(730, 40)">
+      <rect width="340" height="300" rx="8" fill="#FAF8F5" />
+      <rect x="25" y="25" width="290" height="135" rx="4" fill="#EAE6DE" />
+      <!-- Rack illustration -->
+      <path d="M45 40 H295 M45 75 H295 M45 110 H295 M45 145 H295" stroke="#18221B" stroke-width="4" />
+      <line x1="60" y1="35" x2="60" y2="150" stroke="#B4654A" stroke-width="5" />
+      <line x1="280" y1="35" x2="280" y2="150" stroke="#B4654A" stroke-width="5" />
+      <text x="170" y="96" fill="#18221B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="800" text-anchor="middle">Double-Sided Gondola Rack</text>
+
+      <text x="25" y="190" fill="#18221B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="800">Supermarket Center Island Rack</text>
+      <text x="25" y="215" fill="#4A554E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">High-tensile CRCA steel, 120 kg per shelf capacity</text>
+      <text x="25" y="248" fill="#B4654A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700">Factory Direct Quotation</text>
+      <text x="25" y="275" fill="#18221B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800">Custom Dimensions Available</text>
+      <rect x="225" y="250" width="90" height="34" rx="4" fill="#18221B" />
+      <text x="270" y="272" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Get RFQ</text>
+    </g>
+  </g>
+
+  <!-- Features Strip -->
+  <g transform="translate(40, 545)">
+    <rect x="0" y="0" width="355" height="165" rx="6" fill="#FAF8F5" stroke="#DCD7CD" />
+    <text x="30" y="45" fill="#18221B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800">🛒 Mall &amp; Grocery Shelving</text>
+    <text x="30" y="75" fill="#4A554E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14">Wall display racks, corner units, end-caps, and perforated pegboard merchandising.</text>
+    <text x="30" y="130" fill="#B4654A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700">Retail Rack Models &rarr;</text>
+
+    <rect x="382" y="0" width="355" height="165" rx="6" fill="#FAF8F5" stroke="#DCD7CD" />
+    <text x="412" y="45" fill="#18221B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800">🏗️ Warehouse Pallet Racking</text>
+    <text x="412" y="75" fill="#4A554E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14">Heavy-duty industrial storage racks engineered for forklift loading and bulk pallets.</text>
+    <text x="412" y="130" fill="#B4654A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700">Heavy Storage Specs &rarr;</text>
+
+    <rect x="765" y="0" width="355" height="165" rx="6" fill="#FAF8F5" stroke="#DCD7CD" />
+    <text x="795" y="45" fill="#18221B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800">📐 On-Site Layout Planning</text>
+    <text x="795" y="75" fill="#4A554E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14">Complete store CAD layout design, aisle optimization, and turnkey on-site assembly.</text>
+    <text x="795" y="130" fill="#B4654A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700">Book Store Survey &rarr;</text>
+  </g>
+</svg>

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="hyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8F5" />
+      <stop offset="100%" stop-color="#EFE9DC" />
+    </linearGradient>
+    <linearGradient id="hyHero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B3B2B" />
+      <stop offset="100%" stop-color="#0E2419" />
+    </linearGradient>
+    <linearGradient id="hyBtn" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B4654A" />
+      <stop offset="100%" stop-color="#C87358" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="750" fill="url(#hyBg)" />
+
+  <!-- Top Announcement Bar -->
+  <rect width="1200" height="40" fill="#18221B" />
+  <text x="600" y="25" fill="#EAE6DE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+    🌿 Worldwide Holistic Wellness &amp; Ayurvedic Supplies | Free Worldwide Shipping on Orders Over $150
+  </text>
+
+  <!-- Header / Navigation -->
+  <rect y="40" width="1200" height="80" fill="#FAF8F5" stroke="#DCD7CD" stroke-width="1" />
+  
+  <!-- Logo -->
+  <circle cx="80" cy="80" r="22" fill="#2E5A44" />
+  <path d="M72 82 C76 72, 84 72, 88 82 C82 86, 78 86, 72 82 Z" fill="#E8F5E9" />
+  <text x="115" y="86" fill="#18221B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="900" letter-spacing="0.5">
+    HealthAndYoga<tspan fill="#B4654A">.com</tspan>
+  </text>
+
+  <!-- Nav Links -->
+  <text x="560" y="86" fill="#1F2922" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600">Yoga Props</text>
+  <text x="670" y="86" fill="#1F2922" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600">Ayurveda</text>
+  <text x="770" y="86" fill="#1F2922" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600">Body Care</text>
+  <text x="870" y="86" fill="#1F2922" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600">Wholesale</text>
+
+  <!-- Currency Switcher & Cart -->
+  <rect x="990" y="62" width="70" height="36" rx="4" fill="#FAF8F5" stroke="#DCD7CD" />
+  <text x="1025" y="85" fill="#18221B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" text-anchor="middle">USD ($)</text>
+
+  <rect x="1075" y="62" width="85" height="36" rx="4" fill="#B4654A" />
+  <text x="1117" y="85" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Cart (2)</text>
+
+  <!-- Hero Section -->
+  <g transform="translate(40, 140)">
+    <rect width="1120" height="380" rx="8" fill="url(#hyHero)" />
+
+    <rect x="50" y="45" width="230" height="28" rx="14" fill="rgba(150, 168, 150, 0.25)" />
+    <text x="65" y="64" fill="#A3D4B6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="1">
+      GLOBAL WELLNESS E-COMMERCE
+    </text>
+
+    <text x="50" y="130" fill="#FAF8F5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="44" font-weight="800" line-height="1.2">
+      Authentic Yoga &amp; Holistic
+    </text>
+    <text x="50" y="185" fill="#FAF8F5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="44" font-weight="800">
+      Wellness Delivered Worldwide
+    </text>
+
+    <text x="50" y="230" fill="#C8D6CD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16">
+      Direct export from India to 100+ countries with automated multi-currency checkout &amp; customs routing.
+    </text>
+
+    <!-- CTAs -->
+    <rect x="50" y="275" width="200" height="48" rx="4" fill="url(#hyBtn)" />
+    <text x="150" y="305" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Shop New Arrivals</text>
+
+    <rect x="265" y="275" width="200" height="48" rx="4" fill="transparent" stroke="#FAF8F5" stroke-width="1.5" />
+    <text x="365" y="305" fill="#FAF8F5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Bulk Wholesale RFQ</text>
+
+    <!-- Right Side Floating Cards -->
+    <g transform="translate(720, 40)">
+      <rect width="350" height="300" rx="8" fill="#FAF8F5" filter="drop-shadow(0 15px 30px rgba(0,0,0,0.3))" />
+      <rect x="25" y="25" width="300" height="150" rx="4" fill="#E8E4DC" />
+      <circle cx="175" cy="100" r="40" fill="#2E5A44" opacity="0.8" />
+      <text x="175" y="106" fill="#FAF8F5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Eco-Friendly Mat</text>
+      
+      <text x="25" y="205" fill="#18221B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800">Natural Organic Cork Yoga Mat</text>
+      <text x="25" y="230" fill="#4A554E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">Non-slip, 100% natural biodegradable cork</text>
+      <text x="25" y="265" fill="#B4654A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="800">$64.99 <tspan fill="#889088" font-size="14" font-weight="500">USD</tspan></text>
+      <rect x="220" y="242" width="105" height="34" rx="4" fill="#18221B" />
+      <text x="272" y="264" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" text-anchor="middle">+ Add to Cart</text>
+    </g>
+  </g>
+
+  <!-- Product Features Strip -->
+  <g transform="translate(40, 545)">
+    <!-- Feature 1 -->
+    <rect x="0" y="0" width="355" height="165" rx="6" fill="#FAF8F5" stroke="#DCD7CD" />
+    <text x="30" y="45" fill="#18221B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800">✈️ Worldwide Express</text>
+    <text x="30" y="75" fill="#4A554E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" line-height="1.5">Direct dispatch with automated DHL/FedEx tracking &amp; customs documentation.</text>
+    <text x="30" y="130" fill="#B4654A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700">Explore Shipping Zones &rarr;</text>
+
+    <!-- Feature 2 -->
+    <rect x="382" y="0" width="355" height="165" rx="6" fill="#FAF8F5" stroke="#DCD7CD" />
+    <text x="412" y="45" fill="#18221B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800">💳 Multi-Currency Checkout</text>
+    <text x="412" y="75" fill="#4A554E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14">Shop seamlessly in USD, EUR, GBP, CAD &amp; INR with zero forex conversion markup.</text>
+    <text x="412" y="130" fill="#B4654A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700">Supported Currencies &rarr;</text>
+
+    <!-- Feature 3 -->
+    <rect x="765" y="0" width="355" height="165" rx="6" fill="#FAF8F5" stroke="#DCD7CD" />
+    <text x="795" y="45" fill="#18221B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800">📦 Wholesale &amp; Studio Orders</text>
+    <text x="795" y="75" fill="#4A554E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14">Special volume pricing for yoga studios, wellness clinics and retail distributors.</text>
+    <text x="795" y="130" fill="#B4654A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700">Request Studio Catalog &rarr;</text>
+  </g>
+</svg>

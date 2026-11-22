@@ -1,0 +1,402 @@
+<!-- Navigation Bar -->
+<app-navbar (openQuote)="openQuoteModal()"></app-navbar>
+
+<main class="projects-page-main">
+
+  <!-- Hero Section -->
+  <section class="projects-hero-section">
+    <div class="container">
+      
+      <!-- Breadcrumbs -->
+      <app-breadcrumbs [items]="breadcrumbItems"></app-breadcrumbs>
+
+      <div class="hero-center-header">
+        <div class="hero-eyebrow-pill">
+          <span class="eyebrow-dot"></span>
+          <span>LIVE PORTFOLIO &amp; LANDING PAGE SHOWCASE</span>
+        </div>
+        
+        <h1 class="page-title">
+          Our Projects &amp; Client Landing Pages
+        </h1>
+        
+        <p class="hero-subtitle">
+          Explore real-world software, web applications, e-commerce storefronts, and marketing automation platforms engineered by YogTeck. Click any screenshot to view full resolution or launch the live website.
+        </p>
+
+        <!-- Live Platform Highlight Badges -->
+        <div class="hero-stats-strip">
+          <div class="stat-pill">
+            <span class="stat-icon">🚀</span>
+            <strong>8+ Live Systems</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-icon">🛒</span>
+            <strong>High-Volume E-Commerce</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-icon">🏢</span>
+            <strong>Real Estate &amp; Infra Portals</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-icon">⚡</span>
+            <strong>Sub-Second WhatsApp OTPs</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-icon">📊</span>
+            <strong>Cloud GST ERP &amp; Billing</strong>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Gallery Section -->
+  <section class="gallery-content-section">
+    <div class="container">
+
+      <!-- Category Filter Tabs -->
+      <div class="filter-toolbar-wrap">
+        <div class="category-filters" role="tablist" aria-label="Project Categories">
+          <button 
+            type="button" 
+            role="tab"
+            class="filter-tab-btn" 
+            [class.active]="selectedCategory === 'all'" 
+            (click)="setCategory('all')"
+            [attr.aria-selected]="selectedCategory === 'all'">
+            <span>All Projects</span>
+            <span class="count-badge">{{ countAll }}</span>
+          </button>
+
+          <button 
+            type="button" 
+            role="tab"
+            class="filter-tab-btn" 
+            [class.active]="selectedCategory === 'ecommerce'" 
+            (click)="setCategory('ecommerce')"
+            [attr.aria-selected]="selectedCategory === 'ecommerce'">
+            <span>E-Commerce Stores</span>
+            <span class="count-badge">{{ countEcommerce }}</span>
+          </button>
+
+          <button 
+            type="button" 
+            role="tab"
+            class="filter-tab-btn" 
+            [class.active]="selectedCategory === 'real-estate'" 
+            (click)="setCategory('real-estate')"
+            [attr.aria-selected]="selectedCategory === 'real-estate'">
+            <span>Real Estate &amp; Infra</span>
+            <span class="count-badge">{{ countRealEstate }}</span>
+          </button>
+
+          <button 
+            type="button" 
+            role="tab"
+            class="filter-tab-btn" 
+            [class.active]="selectedCategory === 'marketing'" 
+            (click)="setCategory('marketing')"
+            [attr.aria-selected]="selectedCategory === 'marketing'">
+            <span>WhatsApp &amp; Marketing</span>
+            <span class="count-badge">{{ countMarketing }}</span>
+          </button>
+
+          <button 
+            type="button" 
+            role="tab"
+            class="filter-tab-btn" 
+            [class.active]="selectedCategory === 'erp'" 
+            (click)="setCategory('erp')"
+            [attr.aria-selected]="selectedCategory === 'erp'">
+            <span>Cloud ERP &amp; Billing</span>
+            <span class="count-badge">{{ countErp }}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div class="projects-gallery-grid">
+        @for (project of filteredProjects; track project.id) {
+          <article class="project-showcase-card" [id]="project.id">
+            
+            <!-- Browser Mockup Window -->
+            <div class="browser-mockup-frame">
+              
+              <!-- Browser Header -->
+              <div class="browser-topbar">
+                <div class="browser-dots" aria-hidden="true">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-yellow"></span>
+                  <span class="dot dot-green"></span>
+                </div>
+                
+                <div class="browser-address-bar">
+                  <span class="lock-icon" title="Secure SSL Connection">🔒</span>
+                  <span class="url-protocol">https://</span>
+                  <span class="url-domain">{{ project.domain }}</span>
+                </div>
+
+                <a 
+                  [href]="project.websiteUrl" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  class="browser-launch-btn" 
+                  [attr.aria-label]="'Open live website ' + project.domain">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Viewport Screenshot Area -->
+              <div 
+                class="browser-viewport" 
+                (click)="openLightbox(project, $event)"
+                role="button"
+                tabindex="0"
+                [attr.aria-label]="'Click to enlarge screenshot of ' + project.title">
+                
+                <img 
+                  [src]="project.screenshot" 
+                  [alt]="project.title + ' Landing Page Screenshot'" 
+                  class="project-screenshot-img" 
+                  loading="lazy" />
+
+                <!-- Hover Quick Actions Overlay -->
+                <div class="viewport-hover-overlay">
+                  <button type="button" class="overlay-action-btn btn-enlarge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-svg">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      <line x1="11" y1="8" x2="11" y2="14"></line>
+                      <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                    <span>View Screenshot</span>
+                  </button>
+
+                  <a 
+                    [href]="project.websiteUrl" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    (click)="$event.stopPropagation()"
+                    class="overlay-action-btn btn-visit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-svg">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                    <span>Live Website</span>
+                  </a>
+                </div>
+
+                <!-- Floating Live Badge -->
+                <div class="viewport-live-tag">
+                  <span class="live-pulse"></span>
+                  <span>{{ project.badge }}</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Project Content & Technical Details -->
+            <div class="project-info-body">
+              
+              <div class="card-meta-row">
+                <span class="project-cat-badge">{{ project.categoryLabel }}</span>
+                <span class="project-domain-chip">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mini-globe">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                  <span>{{ project.domain }}</span>
+                </span>
+              </div>
+
+              <h2 class="project-heading">
+                {{ project.title }}
+              </h2>
+
+              <p class="project-client-name">
+                <strong>Client:</strong> {{ project.client }}
+              </p>
+
+              <p class="project-summary-text">
+                {{ project.summary }}
+              </p>
+
+              <!-- Deliverables Key Highlights -->
+              <div class="deliverables-box">
+                <h3 class="deliverables-title">Key Engineering Deliverables:</h3>
+                <ul class="deliverables-list">
+                  @for (item of project.deliverables; track item) {
+                    <li>
+                      <span class="check-icon">✓</span>
+                      <span>{{ item }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+
+              <!-- Tech Stack Badges -->
+              <div class="tech-stack-wrap">
+                <span class="tech-label">Technologies:</span>
+                <div class="tech-tags-list">
+                  @for (tech of project.techStack; track tech) {
+                    <span class="tech-badge">{{ tech }}</span>
+                  }
+                </div>
+              </div>
+
+              <!-- Card Action Buttons -->
+              <div class="card-actions-row">
+                <button 
+                  type="button" 
+                  class="btn-action-primary" 
+                  (click)="openLightbox(project, $event)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="action-icon">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <span>Enlarge Screenshot</span>
+                </button>
+
+                <a 
+                  [href]="project.websiteUrl" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  class="btn-action-secondary">
+                  <span>Visit Live Website</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="action-icon">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </a>
+              </div>
+
+            </div>
+
+          </article>
+        }
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA Banner Section -->
+  <section class="projects-cta-section">
+    <div class="container">
+      <div class="cta-banner-card">
+        <div class="cta-text-content">
+          <span class="cta-eyebrow">READY TO BUILD YOUR DIGITAL PLATFORM?</span>
+          <h2 class="cta-headline">
+            Have a Web, E-Commerce, or Custom Software Project?
+          </h2>
+          <p class="cta-description">
+            Partner with YogTeck to design, build, and deploy high-performance websites, scalable cloud ERP systems, and revenue-generating digital products. Let's discuss your requirements today.
+          </p>
+        </div>
+
+        <div class="cta-actions-wrap">
+          <button type="button" class="btn-cta-primary" (click)="openQuoteModal()">
+            <span>Get Free Project Estimate</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="arrow-svg">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+          <a 
+            [href]="contact.whatsappLink" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="btn-cta-whatsapp">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="wa-icon">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.087-.178.182-.077.355.101.174.449.741.964 1.2.662.591 1.221.774 1.394.86.173.086.275.072.376-.043.101-.116.433-.506.549-.679.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.044.072.044.419-.1 1.024z"/>
+            </svg>
+            <span>Chat on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Screen Screenshot Lightbox Modal -->
+  @if (isLightboxOpen && activeLightboxProject) {
+    <div 
+      class="lightbox-overlay" 
+      (click)="closeLightbox()" 
+      role="dialog" 
+      aria-modal="true" 
+      [attr.aria-label]="activeLightboxProject.title + ' Screenshot Fullscreen'">
+      
+      <div class="lightbox-container" (click)="$event.stopPropagation()">
+        
+        <!-- Lightbox Bar -->
+        <div class="lightbox-header">
+          <div class="lightbox-meta">
+            <span class="lightbox-cat">{{ activeLightboxProject.categoryLabel }}</span>
+            <h3 class="lightbox-title">{{ activeLightboxProject.title }}</h3>
+            <span class="lightbox-domain">Domain: {{ activeLightboxProject.domain }}</span>
+          </div>
+
+          <div class="lightbox-actions">
+            <a 
+              [href]="activeLightboxProject.websiteUrl" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="lightbox-btn-site">
+              <span>Open Live Website</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mini-svg">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+
+            <button 
+              type="button" 
+              class="lightbox-close-btn" 
+              (click)="closeLightbox()" 
+              aria-label="Close Screenshot Modal">
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <!-- Lightbox Screenshot Viewer -->
+        <div class="lightbox-image-wrap">
+          <img 
+            [src]="activeLightboxProject.screenshot" 
+            [alt]="activeLightboxProject.title + ' Full Screenshot'" 
+            class="lightbox-img" />
+        </div>
+
+        <!-- Lightbox Footer Info -->
+        <div class="lightbox-footer">
+          <p class="lightbox-summary">{{ activeLightboxProject.summary }}</p>
+          <div class="lightbox-chips">
+            @for (tech of activeLightboxProject.techStack; track tech) {
+              <span class="chip-item">{{ tech }}</span>
+            }
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  }
+
+</main>
+
+<!-- Footer -->
+<app-footer></app-footer>
+
+<!-- Quote Modal -->
+<app-quote-modal 
+  [isOpen]="isQuoteModalOpen" 
+  (closeModal)="closeQuoteModal()">
+</app-quote-modal>

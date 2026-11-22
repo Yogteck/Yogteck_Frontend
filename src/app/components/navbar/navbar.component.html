@@ -374,24 +374,27 @@
           </div>
         </li>
 
-        <!-- 6. Photo & Video (Submenu) -->
+        <!-- 6. Our Projects Gallery (Submenu & Direct Link) -->
         <li class="item has-sub" [class.open]="isSubmenuOpen('m5')">
-          <button 
-            type="button" 
+          <a 
+            routerLink="/our-projects" 
             class="top" 
-            (click)="toggleSubmenu('m5', $event)" 
-            [attr.aria-expanded]="isSubmenuOpen('m5')" 
-            aria-controls="m5">
-            <span class="ic" aria-hidden="true">🎬</span>
-            <span>Photo &amp; Video</span>
-            <i class="caret" aria-hidden="true"></i>
-          </button>
+            (click)="closeMobileMenu()" 
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{exact: false}">
+            <span class="ic" aria-hidden="true">💼</span>
+            <span>Our Projects</span>
+            <i class="caret" aria-hidden="true" (click)="toggleSubmenu('m5', $event)"></i>
+          </a>
           <div class="panel" id="m5">
             <div class="col">
+              <h3><a routerLink="/our-projects" (click)="closeMobileMenu()">Projects Gallery</a></h3>
               <ul>
-                <li><a href="#" (click)="closeMobileMenu()">Product Photography</a></li>
-                <li><a href="#" (click)="closeMobileMenu()">Corporate Video Shoots</a></li>
-                <li><a href="#" (click)="closeMobileMenu()">Reels &amp; Ad Creatives</a></li>
+                <li><a routerLink="/our-projects" (click)="closeMobileMenu()"><strong>Explore All Projects &rarr;</strong></a></li>
+                <li><a routerLink="/our-projects" [queryParams]="{category: 'ecommerce'}" (click)="closeMobileMenu()">E-Commerce Stores</a></li>
+                <li><a routerLink="/our-projects" [queryParams]="{category: 'real-estate'}" (click)="closeMobileMenu()">Real Estate &amp; Infra</a></li>
+                <li><a routerLink="/our-projects" [queryParams]="{category: 'marketing'}" (click)="closeMobileMenu()">WhatsApp &amp; Marketing</a></li>
+                <li><a routerLink="/our-projects" [queryParams]="{category: 'erp'}" (click)="closeMobileMenu()">Cloud ERP &amp; Billing</a></li>
               </ul>
             </div>
           </div>

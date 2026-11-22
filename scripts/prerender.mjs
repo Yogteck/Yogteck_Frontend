@@ -106,6 +106,21 @@ const PAGES_DATA = [
     ]
   },
 
+  // ── 2c. Our Projects - Live Portfolio & Landing Page Gallery ──────────────
+  {
+    path: 'our-projects',
+    title: 'Our Projects & Client Landing Pages - Yogteck Portfolio Gallery',
+    description: 'Explore live landing page screenshots and real-world software engineered by YogTeck. E-commerce portals, real estate platforms, WhatsApp automation tools, and enterprise cloud ERP.',
+    h1: 'Our Projects & Client Landing Pages',
+    directAnswer: 'YogTeck engineers mission-critical web applications, e-commerce stores, real estate portals, WhatsApp marketing tools, and cloud ERP systems for growing businesses across India including Yogcart, MMR Constructions, SoulGenie, HealthAndYoga, techAshvik, and Akash Racks.',
+    type: 'CollectionPage',
+    faqs: [
+      { q: 'What types of software projects does YogTeck engineer?', a: 'YogTeck designs and develops full-scale e-commerce storefronts, corporate & real estate web portals, WhatsApp marketing & transactional OTP tools, custom billing systems, and cloud ERP solutions.' },
+      { q: 'Can I view live working demos and websites of YogTeck projects?', a: 'Yes, each project in our gallery includes live domain links (e.g. yogcart.com, mmrconstructions.in, techashvik.com, racks.yogteck.com) where you can experience the live platform directly.' },
+      { q: 'How does YogTeck ensure high website performance and speed?', a: 'We build with modern frameworks like Angular, Node.js, ASP.NET Core, and PostgreSQL, utilizing server-side prerendering, asset compression, and cloud CDN delivery.' }
+    ]
+  },
+
   // ── 3. About ─────────────────────────────────────────────────────────────
   {
     path: 'about',

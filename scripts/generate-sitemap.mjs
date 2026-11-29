@@ -52,7 +52,8 @@ export const CANONICAL_ROUTES = [
   { path: 'products/whatsapp-marketing-tool', sourceFile: 'src/app/data/extended-seo.data.ts', priority: '0.9', changefreq: 'monthly' },
 
   // Tools
-  { path: 'tools', sourceFile: 'src/app/components/tools-page/tools-page.component.ts', priority: '0.8', changefreq: 'monthly' },
+  { path: 'tools', sourceFile: 'src/app/components/tools-page/tools-page.component.ts', priority: '0.9', changefreq: 'weekly' },
+  { path: 'tools/image-cleanup', sourceFile: 'src/app/components/tools-page/tools-page.component.ts', priority: '0.9', changefreq: 'weekly' },
   { path: 'tools/whatsapp-marketing-tool', sourceFile: 'src/app/data/extended-seo.data.ts', priority: '0.8', changefreq: 'monthly' },
   { path: 'tools/gst-billing-software', sourceFile: 'src/app/data/extended-seo.data.ts', priority: '0.8', changefreq: 'monthly' },
   { path: 'tools/cloud-erp', sourceFile: 'src/app/data/extended-seo.data.ts', priority: '0.8', changefreq: 'monthly' },

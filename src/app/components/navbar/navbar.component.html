@@ -400,6 +400,32 @@
           </div>
         </li>
 
+        <!-- 7. Tools (AI Tools Suite) -->
+        <li class="item has-sub" [class.open]="isSubmenuOpen('m_tools')">
+          <a 
+            routerLink="/tools" 
+            class="top" 
+            (click)="closeMobileMenu()" 
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{exact: false}">
+            <span class="ic" aria-hidden="true">✨</span>
+            <span>Tools</span>
+            <i class="caret" aria-hidden="true" (click)="toggleSubmenu('m_tools', $event)"></i>
+          </a>
+          <div class="panel" id="m_tools">
+            <div class="col">
+              <h3><a routerLink="/tools" (click)="closeMobileMenu()">AI Tools Suite</a></h3>
+              <ul>
+                <li><a routerLink="/tools" (click)="closeMobileMenu()"><strong>Explore All Tools &rarr;</strong></a></li>
+                <li><a routerLink="/tools" (click)="closeMobileMenu()">🪄 AI Image Cleanup (Ready)</a></li>
+                <li><a routerLink="/tools" (click)="closeMobileMenu()">✂️ AI Background Remover</a></li>
+                <li><a routerLink="/tools" (click)="closeMobileMenu()">🔍 Super-Resolution Upscaler</a></li>
+                <li><a routerLink="/tools" (click)="closeMobileMenu()">🛡️ Brand Watermark &amp; Shield</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
         <!-- 7. Marketing Tools (Mega Menu: 3 Columns) -->
         <li class="item has-sub mega" [class.open]="isSubmenuOpen('m6')">
           <button 

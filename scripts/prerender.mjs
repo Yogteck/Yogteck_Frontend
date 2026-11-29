@@ -461,13 +461,28 @@ const PAGES_DATA = [
   // ── 18. Tools Index ──────────────────────────────────────────────────────
   {
     path: 'tools',
-    title: 'Business Software Tool Suite | YogTeck Business Solution',
-    description: 'Explore proprietary software tools engineered by YogTeck: WhatsApp Marketing Automation, GST Billing Software, and Enterprise Cloud ERP platforms.',
-    h1: 'Proprietary Software Tools Engineered by YogTeck',
-    directAnswer: 'YogTeck builds and operates specialized software utilities and production-ready applications. Explore our three flagship software tools: the WhatsApp Marketing Automation Engine, the GST Billing and POS Software Suite, and the Enterprise Cloud ERP Platform.',
+    title: 'YogTeck Tools | Smart AI-Powered Utilities',
+    description: 'YogTeck Tools: Smart AI-powered tools to make your work easier. Try our AI Image Cleanup to remove unwanted objects with natural reconstruction.',
+    h1: 'YogTeck Tools',
+    directAnswer: 'YogTeck Tools provides smart AI-powered utilities designed to automate workflows and enhance digital assets. Try our interactive AI Image Cleanup tool to remove unwanted objects, background clutter, and decorative elements with natural background reconstruction while preserving product details and watermarks.',
     type: 'CollectionPage',
     faqs: [
-      { q: 'Can these tools be customized for our specific enterprise requirements?', a: 'Yes, all tools developed by YogTeck can be extended with custom database fields, third-party API webhooks, and private server deployments.' }
+      { q: 'Does AI Image Cleanup preserve product branding and watermarks?', a: 'Yes, YogTeck tools feature precision protection for original product packaging, typography, branding, and platform provenance watermarks.' },
+      { q: 'Can these tools be used for commercial product photos?', a: 'Yes, all images processed with YogTeck Tools can be downloaded in high-resolution PNG or JPG for e-commerce and retail catalogs.' }
+    ]
+  },
+
+  // ── 18b. Tool: AI Image Cleanup ──────────────────────────────────────────
+  {
+    path: 'tools/image-cleanup',
+    title: 'AI Image Cleanup Tool | Smart Object Removal | YogTeck Tools',
+    description: 'Remove unwanted objects and reconstruct natural backgrounds with YogTeck AI Image Cleanup. Product preservation guarantee and before/after slider.',
+    h1: 'AI Image Cleanup Tool with Natural Background Reconstruction',
+    directAnswer: 'The YogTeck AI Image Cleanup tool automatically detects and allows manual brush selection of unwanted objects, decorative clutter, and background blemishes. It reconstructs natural background textures while strictly safeguarding original product packaging, typography, text, branding, and provenance watermarks.',
+    type: 'WebApplication',
+    applicationCategory: 'MultimediaApplication',
+    faqs: [
+      { q: 'What file formats are supported?', a: 'The tool supports JPG, JPEG, PNG, and WEBP images up to 20MB with custom resizing options.' }
     ]
   },
 

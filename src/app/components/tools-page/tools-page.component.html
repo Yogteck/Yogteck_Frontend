@@ -13,60 +13,554 @@
 
 <main class="tools-page-main">
 
-  <!-- Index View (/tools) -->
-  <div *ngIf="!isDetailView">
+  <!-- =========================================================================
+       1. MAIN TOOLS SUITE VIEW (/tools or /tools/image-cleanup)
+       ========================================================================= -->
+  <div *ngIf="!isLegacyDetailView">
+    
+    <!-- Hero Header Section -->
     <section class="tools-hero-section">
       <div class="container">
         <app-breadcrumbs [items]="breadcrumbItems"></app-breadcrumbs>
 
         <div class="section-center-header">
-          <span class="section-label">PROPRIETARY SOFTWARE PRODUCTS</span>
-          <h1 class="page-title">Digital Tools &amp; Business Software Solutions</h1>
-          <!-- Direct answer intro -->
-          <p class="hero-direct-answer">
-            YogTeck Business Solution builds proprietary business software platforms engineered to accelerate revenue, automate operational bottlenecks, and streamline GST compliance for enterprises across India. Explore our core platforms: WhatsApp messaging automation, lightning-fast retail &amp; wholesale billing POS, and cloud enterprise resource planning.
-          </p>
+          <span class="section-label">AI PRODUCTIVITY SUITE</span>
+          <h1 class="page-title">YogTeck Tools</h1>
+          <p class="hero-subtitle">Smart AI-powered tools to make your work easier.</p>
+          <div class="hero-guarantee-badge">
+            <span class="guarantee-icon">🛡️</span>
+            <span>Commercial-Grade: Natural background reconstruction while preserving original product packaging, typography, branding, and watermarks.</span>
+          </div>
         </div>
 
-        <div class="tools-grid">
-          @for (tool of toolsList; track tool.id) {
-            <div class="tool-card">
-              <div class="tool-badge">{{ tool.badge }}</div>
-              <h2 class="tool-title">{{ tool.title }}</h2>
-              <p class="tool-summary">{{ tool.summary }}</p>
+        <!-- -------------------------------------------------------------------
+             Interactive AI Image Cleanup Workspace
+             ------------------------------------------------------------------- -->
+        <section class="workspace-card" id="image-cleanup-workspace">
+          
+          <div class="workspace-header">
+            <div class="workspace-title-box">
+              <span class="workspace-badge">TOOL #1 &bull; READY TO USE</span>
+              <h2 class="workspace-heading">AI Image Cleanup</h2>
+              <p class="workspace-sub">Upload product photos, scan retail items, or clean backgrounds with natural AI reconstruction.</p>
+            </div>
+            
+            <div class="workspace-actions-top" *ngIf="uploadedImage">
+              <button type="button" class="btn btn-outline-dark btn-sm" (click)="resetWorkspace()">
+                <span>&larr; Upload New Image</span>
+              </button>
+            </div>
+          </div>
 
-              <ul class="tool-features-list">
-                @for (f of tool.features; track f) {
-                  <li>
-                    <svg viewBox="0 0 20 20" fill="currentColor" class="feat-check"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                    <span>{{ f }}</span>
-                  </li>
-                }
-              </ul>
+          <!-- Alert / Status Notifications -->
+          <div *ngIf="uploadError" class="alert-box alert-error">
+            <span class="alert-icon">⚠️</span>
+            <span>{{ uploadError }}</span>
+          </div>
 
-              <div class="tool-card-actions">
-                <a [routerLink]="['/tools', tool.slug]" class="btn btn-primary-orange">
-                  <span>Explore {{ tool.title }} →</span>
-                </a>
+          <div *ngIf="errorMessage" class="alert-box alert-error">
+            <span class="alert-icon">⚠️</span>
+            <span>{{ errorMessage }}</span>
+          </div>
+
+          <div *ngIf="successMessage" class="alert-box alert-success">
+            <span class="alert-icon">✓</span>
+            <span>{{ successMessage }}</span>
+          </div>
+
+          <!-- Step 1: Upload Dropzone (Visible when no image uploaded) -->
+          <div *ngIf="!uploadedImage" class="upload-container">
+            <div 
+              class="dropzone-box"
+              [class.is-dragover]="isDragging"
+              (dragover)="onDragOver($event)"
+              (dragleave)="onDragLeave($event)"
+              (drop)="onDrop($event)"
+              (click)="fileInput.click()">
+              
+              <input 
+                #fileInput
+                type="file" 
+                class="hidden-file-input" 
+                accept="image/jpeg, image/jpg, image/png, image/webp"
+                (change)="onFileSelected($event)">
+              
+              <div class="dropzone-content">
+                <div class="dropzone-icon-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="upload-svg">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                </div>
+                <h3 class="dropzone-title">Drag and drop your image here</h3>
+                <p class="dropzone-desc">Supports JPG, JPEG, PNG, and WEBP (Up to 20MB)</p>
+                
+                <button type="button" class="btn btn-primary-orange btn-upload-cta">
+                  <span>Browse From Computer</span>
+                </button>
               </div>
             </div>
-          }
-        </div>
+
+            <!-- 1-Click Sample Photos For Instant Testing -->
+            <div class="sample-photos-row">
+              <span class="sample-label">Or test immediately with a sample:</span>
+              <div class="sample-buttons">
+                @for (sample of sampleImages; track sample.name) {
+                  <button type="button" class="btn-sample" (click)="loadSample(sample)">
+                    <span class="sample-icon">🖼️</span>
+                    <span class="sample-text">{{ sample.label }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Interactive Canvas Workspace (Visible after image upload & not processed) -->
+          <div *ngIf="uploadedImage && !processedImage" class="editor-workspace">
+            
+            <!-- File Info Strip -->
+            <div class="editor-file-info">
+              <div class="file-meta">
+                <span class="file-name"><strong>{{ originalFileName }}</strong></span>
+                <span class="file-dims">{{ originalWidth }} &times; {{ originalHeight }} px</span>
+                <span class="file-size">{{ originalFileSize }}</span>
+              </div>
+              <div class="preservation-pill">
+                <span class="pill-dot"></span>
+                <span>Product &amp; Watermark Preservation Active</span>
+              </div>
+            </div>
+
+            <!-- Toolbar Controls -->
+            <div class="editor-toolbar">
+              <div class="tool-group">
+                <button 
+                  type="button" 
+                  class="btn-tool" 
+                  [class.active]="!isErasing" 
+                  (click)="setBrushMode(false)"
+                  title="Brush: Paint over unwanted elements">
+                  <span class="tool-icon">🖌️</span>
+                  <span>Brush</span>
+                </button>
+                <button 
+                  type="button" 
+                  class="btn-tool" 
+                  [class.active]="isErasing" 
+                  (click)="setBrushMode(true)"
+                  title="Eraser: Unmask areas">
+                  <span class="tool-icon">🧹</span>
+                  <span>Eraser</span>
+                </button>
+              </div>
+
+              <!-- Brush Size Slider -->
+              <div class="brush-size-control">
+                <label for="brushSize" class="brush-label">Brush Size: <strong>{{ brushSize }}px</strong></label>
+                <input 
+                  id="brushSize"
+                  type="range" 
+                  min="6" 
+                  max="90" 
+                  step="2" 
+                  [(ngModel)]="brushSize" 
+                  class="brush-slider">
+              </div>
+
+              <!-- Mask Actions -->
+              <div class="tool-group-actions">
+                <button 
+                  type="button" 
+                  class="btn-tool-secondary" 
+                  (click)="autoDetectElements()"
+                  [disabled]="isProcessing"
+                  title="Automatically detect unwanted objects">
+                  <span class="tool-icon">✨</span>
+                  <span>Auto Detect</span>
+                </button>
+                <button 
+                  type="button" 
+                  class="btn-tool-secondary" 
+                  (click)="undoMask()"
+                  title="Undo last brush stroke">
+                  <span class="tool-icon">↩</span>
+                  <span>Undo</span>
+                </button>
+                <button 
+                  type="button" 
+                  class="btn-tool-secondary" 
+                  (click)="clearMask()"
+                  title="Clear all painted mask">
+                  <span class="tool-icon">🗑️</span>
+                  <span>Clear Mask</span>
+                </button>
+              </div>
+
+              <!-- Primary Clean Action -->
+              <div class="tool-action-cta">
+                <button 
+                  type="button" 
+                  class="btn btn-primary-orange btn-clean-main" 
+                  (click)="cleanImage()"
+                  [disabled]="isProcessing">
+                  <span class="cta-icon">🪄</span>
+                  <span>Clean Image with AI</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Canvas Viewport -->
+            <div class="canvas-viewport">
+              <div class="canvas-container">
+                <!-- Base image canvas -->
+                <canvas #imageCanvas class="layer-canvas image-layer"></canvas>
+                <!-- Transparent interactive mask drawing canvas -->
+                <canvas 
+                  #maskCanvas 
+                  class="layer-canvas mask-layer"
+                  [style.cursor]="isErasing ? 'crosshair' : 'crosshair'"
+                  (mousedown)="startDrawing($event)"
+                  (mousemove)="draw($event)"
+                  (mouseup)="stopDrawing()"
+                  (mouseleave)="stopDrawing()"
+                  (touchstart)="startDrawing($event)"
+                  (touchmove)="draw($event)"
+                  (touchend)="stopDrawing()">
+                </canvas>
+              </div>
+
+              <div class="canvas-instruction-badge">
+                <span>💡 Tip: Paint over unwanted elements, or click <strong>Auto Detect</strong>, then press <strong>Clean Image with AI</strong>.</span>
+              </div>
+            </div>
+
+            <!-- Processing Loading Overlay -->
+            <div *ngIf="isProcessing" class="processing-overlay">
+              <div class="processing-card">
+                <div class="ai-spinner">
+                  <div class="pulse-ring"></div>
+                  <span class="spinner-icon">🪄</span>
+                </div>
+                <h3 class="processing-title">Reconstructing Background with AI</h3>
+                <p class="processing-step-desc">{{ processingStep }}</p>
+                
+                <div class="progress-bar-track">
+                  <div class="progress-bar-fill" [style.width.%]="processingProgress"></div>
+                </div>
+                <span class="progress-percentage">{{ processingProgress }}%</span>
+                
+                <p class="processing-note">Preserving core product geometry, text typography, and copyright watermarks...</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Step 3: Before & After Comparison & Export Workspace -->
+          <div *ngIf="processedImage" class="result-workspace">
+            
+            <div class="result-header">
+              <div class="result-title-box">
+                <span class="result-badge">CLEANUP COMPLETED</span>
+                <h3 class="result-heading">Natural Background Reconstructed</h3>
+              </div>
+              
+              <!-- Comparison Mode Toggle -->
+              <div class="comparison-mode-switch">
+                <button 
+                  type="button" 
+                  class="btn-mode" 
+                  [class.active]="comparisonMode === 'slider'"
+                  (click)="setComparisonMode('slider')">
+                  <span>Split Slider</span>
+                </button>
+                <button 
+                  type="button" 
+                  class="btn-mode" 
+                  [class.active]="comparisonMode === 'side-by-side'"
+                  (click)="setComparisonMode('side-by-side')">
+                  <span>Side by Side</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 1. Interactive Comparison Split Slider Mode -->
+            <div *ngIf="comparisonMode === 'slider'" class="slider-comparison-box">
+              <div 
+                #sliderContainer
+                class="comparison-slider-container"
+                (mousedown)="startSliderDrag($event)"
+                (touchstart)="startSliderDrag($event)">
+                
+                <!-- Background: After (Cleaned) Image -->
+                <img [src]="processedImage" alt="Cleaned Image After AI Retouch" class="slider-img img-after">
+
+                <!-- Foreground: Before (Original) Image clipped by slider position -->
+                <div class="slider-clip-wrapper" [style.width.%]="sliderPosition">
+                  <img [src]="uploadedImage" alt="Original Image Before Retouch" class="slider-img img-before">
+                </div>
+
+                <!-- Draggable Divider Line & Handle -->
+                <div class="slider-divider" [style.left.%]="sliderPosition">
+                  <div class="slider-handle" aria-label="Drag to compare original and cleaned">
+                    <span class="handle-arrow">&lang;</span>
+                    <span class="handle-arrow">&rang;</span>
+                  </div>
+                </div>
+
+                <!-- Floating Labels -->
+                <div class="floating-label label-before">Original</div>
+                <div class="floating-label label-after">Cleaned with AI</div>
+              </div>
+
+              <div class="slider-hint">
+                <span>&larr; Drag slider left or right to inspect before and after &rarr;</span>
+              </div>
+            </div>
+
+            <!-- 2. Side by Side Mode -->
+            <div *ngIf="comparisonMode === 'side-by-side'" class="side-by-side-grid">
+              <div class="side-card">
+                <div class="side-card-header">
+                  <span class="side-label">BEFORE</span>
+                  <span class="side-desc">Original Uploaded Image</span>
+                </div>
+                <div class="side-img-box">
+                  <img [src]="uploadedImage" alt="Original Image" class="side-img">
+                </div>
+              </div>
+
+              <div class="side-card side-card-cleaned">
+                <div class="side-card-header">
+                  <span class="side-label side-label-cleaned">AFTER &bull; CLEANED</span>
+                  <span class="side-desc">Natural Background Reconstructed</span>
+                </div>
+                <div class="side-img-box">
+                  <img [src]="processedImage" alt="Cleaned Image with AI" class="side-img">
+                </div>
+              </div>
+            </div>
+
+            <!-- Resizing & Download Settings Drawer -->
+            <div class="export-settings-panel">
+              <div class="panel-section-title">
+                <h4>Image Resizing &amp; Download Options</h4>
+                <span class="panel-sub">Original image dimensions ({{ originalWidth }} &times; {{ originalHeight }} px) preserved by default.</span>
+              </div>
+
+              <div class="settings-grid">
+                
+                <!-- Preset Buttons -->
+                <div class="settings-col">
+                  <label class="setting-label">Dimensions Preset</label>
+                  <div class="preset-buttons">
+                    <button 
+                      type="button" 
+                      class="btn-preset" 
+                      [class.active]="preserveOriginalDimensions"
+                      (click)="applyPreset('original')">
+                      <span>Original ({{ originalWidth }}&times;{{ originalHeight }})</span>
+                    </button>
+                    <button 
+                      type="button" 
+                      class="btn-preset" 
+                      [class.active]="!preserveOriginalDimensions && customWidth === 1920 && customHeight === 1080"
+                      (click)="applyPreset('1080p')">
+                      <span>1080p Full HD</span>
+                    </button>
+                    <button 
+                      type="button" 
+                      class="btn-preset" 
+                      [class.active]="!preserveOriginalDimensions && customWidth === 1080 && customHeight === 1080"
+                      (click)="applyPreset('square')">
+                      <span>Square (1:1)</span>
+                    </button>
+                    <button 
+                      type="button" 
+                      class="btn-preset" 
+                      [class.active]="!preserveOriginalDimensions && customWidth === 1280 && customHeight === 720"
+                      (click)="applyPreset('720p')">
+                      <span>720p HD</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Custom Width & Height -->
+                <div class="settings-col">
+                  <div class="dimension-inputs-row">
+                    <div class="dim-field">
+                      <label for="dimWidth" class="setting-label">Width (px)</label>
+                      <input 
+                        id="dimWidth"
+                        type="number" 
+                        [(ngModel)]="customWidth" 
+                        (ngModelChange)="onDimensionChange('width')"
+                        [disabled]="preserveOriginalDimensions" 
+                        class="input-dim">
+                    </div>
+                    <div class="dim-sep">&times;</div>
+                    <div class="dim-field">
+                      <label for="dimHeight" class="setting-label">Height (px)</label>
+                      <input 
+                        id="dimHeight"
+                        type="number" 
+                        [(ngModel)]="customHeight" 
+                        (ngModelChange)="onDimensionChange('height')"
+                        [disabled]="preserveOriginalDimensions" 
+                        class="input-dim">
+                    </div>
+                  </div>
+
+                  <div class="aspect-lock-row">
+                    <label class="checkbox-label">
+                      <input type="checkbox" [(ngModel)]="lockAspectRatio" [disabled]="preserveOriginalDimensions">
+                      <span>Lock Aspect Ratio</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Format Selection -->
+                <div class="settings-col">
+                  <label class="setting-label">Export Format</label>
+                  <div class="format-toggle">
+                    <button 
+                      type="button" 
+                      class="btn-format" 
+                      [class.active]="exportFormat === 'png'"
+                      (click)="exportFormat = 'png'">
+                      <span>PNG (Lossless)</span>
+                    </button>
+                    <button 
+                      type="button" 
+                      class="btn-format" 
+                      [class.active]="exportFormat === 'jpeg'"
+                      (click)="exportFormat = 'jpeg'">
+                      <span>JPG (High Quality)</span>
+                    </button>
+                  </div>
+
+                  <div *ngIf="exportFormat === 'jpeg'" class="quality-slider-box">
+                    <label class="setting-label">JPG Quality: {{ exportQuality }}%</label>
+                    <input type="range" min="70" max="100" [(ngModel)]="exportQuality" class="brush-slider">
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Download Action Bar -->
+              <div class="download-actions-bar">
+                <button type="button" class="btn btn-secondary-dark" (click)="resetWorkspace()">
+                  <span>&larr; Clean Another Image</span>
+                </button>
+                <button type="button" class="btn btn-primary-orange btn-download-lg" (click)="downloadImage()">
+                  <span class="btn-icon">⬇</span>
+                  <span>Download Cleaned Image ({{ exportFormat | uppercase }})</span>
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- -------------------------------------------------------------------
+             YogTeck Tools Directory (Modular Expansion Grid)
+             ------------------------------------------------------------------- -->
+        <section class="tools-directory-section">
+          <div class="directory-header">
+            <span class="section-label">MODULAR EXPANSION</span>
+            <h2 class="directory-heading">Explore YogTeck Smart AI Suite</h2>
+            <p class="directory-desc">Engineered for e-commerce vendors, brand owners, retail enterprises, and marketing teams.</p>
+          </div>
+
+          <div class="tools-grid">
+            @for (tool of toolsList; track tool.id) {
+              <div class="tool-card" [class.is-active-card]="tool.status === 'active'">
+                <div class="tool-card-top">
+                  <span class="tool-status-badge" [class.badge-active]="tool.status === 'active'">
+                    {{ tool.badge }}
+                  </span>
+                  <span class="tool-icon-large">{{ tool.icon }}</span>
+                </div>
+
+                <h3 class="tool-card-title">{{ tool.name }}</h3>
+                <p class="tool-card-tagline">{{ tool.tagline }}</p>
+                <p class="tool-card-desc">{{ tool.description }}</p>
+
+                <div class="tool-features-list">
+                  @for (feat of tool.features.slice(0, 4); track feat) {
+                    <div class="tool-feat-item">
+                      <span class="feat-bullet">✓</span>
+                      <span>{{ feat }}</span>
+                    </div>
+                  }
+                </div>
+
+                <div class="tool-tags-row">
+                  @for (t of tool.tags; track t) {
+                    <span class="tool-tag-pill">#{{ t }}</span>
+                  }
+                </div>
+
+                <div class="tool-card-footer">
+                  <div *ngIf="tool.status === 'active'">
+                    <a href="#image-cleanup-workspace" class="btn btn-primary-orange btn-full">
+                      <span>Launch AI Cleanup &rarr;</span>
+                    </a>
+                  </div>
+                  <div *ngIf="tool.status === 'coming-soon'">
+                    <button type="button" class="btn btn-outline-dark btn-full" (click)="openQuoteModal()">
+                      <span>Request Early Access</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+
+        <!-- FAQs Section for Tools -->
+        <section class="tools-faqs-wrapper">
+          <div class="faqs-container">
+            <h2 class="faqs-main-heading">Frequently Asked Questions</h2>
+            <div class="faq-list">
+              <div class="faq-item">
+                <h3 class="faq-q">Does the AI Image Cleanup tool preserve original product details and text?</h3>
+                <p class="faq-a">Yes. The tool features precision preservation algorithms that strictly protect core product packaging, logos, labels, serial barcodes, and high-frequency typography while reconstructing natural background textures.</p>
+              </div>
+              <div class="faq-item">
+                <h3 class="faq-q">Will my copyright or provenance watermarks be erased?</h3>
+                <p class="faq-a">No. In strict adherence to commercial provenance and digital property ethics, YogTeck tools never erase platform provenance watermarks or ownership markers unless manually selected by the authorized asset owner.</p>
+              </div>
+              <div class="faq-item">
+                <h3 class="faq-q">What image formats and dimensions are supported?</h3>
+                <p class="faq-a">You can upload JPG, JPEG, PNG, and WEBP images of any aspect ratio or resolution up to 20MB. Original dimensions are preserved by default, with optional resizing presets (1080p, 720p, 1:1 Square).</p>
+              </div>
+              <div class="faq-item">
+                <h3 class="faq-q">Are more AI tools coming to YogTeck Tools?</h3>
+                <p class="faq-a">Yes. Our modular architecture is built to support AI Background Remover, 4K Super-Resolution Upscaler, and Brand Asset Shield in upcoming release iterations.</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
       </div>
     </section>
   </div>
 
-  <!-- Detail View (/tools/:toolId) -->
-  <div *ngIf="isDetailView && activeTool">
+  <!-- =========================================================================
+       2. LEGACY DETAIL VIEW (/tools/:toolId for legacy software products)
+       ========================================================================= -->
+  <div *ngIf="isLegacyDetailView && activeLegacyTool">
     <section class="tool-detail-hero">
       <div class="container">
         <app-breadcrumbs [items]="breadcrumbItems"></app-breadcrumbs>
 
         <div class="tool-detail-header">
-          <span class="tool-detail-badge">{{ activeTool.badge }}</span>
-          <h1 class="tool-detail-title">{{ activeTool.h1 }}</h1>
-          <p class="tool-detail-summary">{{ activeTool.summary }}</p>
+          <span class="tool-detail-badge">{{ activeLegacyTool.badge }}</span>
+          <h1 class="tool-detail-title">{{ activeLegacyTool.h1 }}</h1>
+          <p class="tool-detail-summary">{{ activeLegacyTool.summary }}</p>
 
           <div class="tool-detail-actions">
             <button type="button" (click)="openQuoteModal()" class="btn btn-primary-orange">
@@ -75,10 +569,13 @@
             <a [href]="contact.whatsappLink" target="_blank" rel="noopener noreferrer" class="btn btn-secondary-dark">
               <span>Instant WhatsApp Demo</span>
             </a>
+            <a routerLink="/tools" class="btn btn-outline-dark">
+              <span>Explore AI Tools Suite &rarr;</span>
+            </a>
           </div>
         </div>
 
-        <!-- If product data is available, show features & plans -->
+        <!-- Product data / pricing cards if available -->
         <div *ngIf="toolProductData" class="tool-extended-content">
           <div class="tool-overview-box">
             <h2 class="section-heading">Operational Capabilities</h2>
@@ -102,7 +599,7 @@
           </div>
 
           <app-faq-section
-            [title]="activeTool.title + ' FAQs'"
+            [title]="activeLegacyTool.title + ' FAQs'"
             subtitle="Common questions regarding software compatibility, deployment, and pricing."
             [faqs]="toolProductData.faqs">
           </app-faq-section>
@@ -126,6 +623,6 @@
 <!-- Quote Modal -->
 <app-quote-modal
   [isOpen]="isQuoteModalOpen"
-  [defaultServiceTitle]="activeTool?.title || 'Tool Inquiry'"
+  [defaultServiceTitle]="activeLegacyTool?.title || 'YogTeck AI Tools Inquiry'"
   (closeModal)="closeQuoteModal()">
 </app-quote-modal>

@@ -114,7 +114,7 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
   lockAspectRatio = true;
   aspectRatio = 1;
   exportFormat: 'png' | 'jpeg' = 'png';
-  exportQuality = 92;
+  exportQuality = 100;
 
   // Sample Images for instant 1-click testing
   sampleImages = [
@@ -145,7 +145,7 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
     private router: Router,
     private seoService: SeoService,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.routeSub = this.route.paramMap.subscribe(params => {
@@ -353,7 +353,7 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
       const ctx = canvas.getContext('2d');
       if (ctx) {
         ctx.drawImage(img, 0, 0);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+        const dataUrl = canvas.toDataURL('image/png');
         this.loadImageUrl(dataUrl);
       }
     };
@@ -1014,13 +1014,19 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
     const ctx = exportCanvas.getContext('2d');
     if (!ctx) return;
 
-    // High quality scaling
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
+    // 100% pixel-perfect preservation: when preserving original dimensions, disable resampling blur
+    const isSameDimensions = targetWidth === this.originalWidth && targetHeight === this.originalHeight;
+    if (isSameDimensions) {
+      ctx.imageSmoothingEnabled = false;
+    } else {
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+    }
+
     ctx.drawImage(this.processedImageElement, 0, 0, targetWidth, targetHeight);
 
     const mime = this.exportFormat === 'jpeg' ? 'image/jpeg' : 'image/png';
-    const quality = this.exportFormat === 'jpeg' ? this.exportQuality / 100 : undefined;
+    const quality = this.exportFormat === 'jpeg' ? (this.exportQuality >= 100 ? 1.0 : this.exportQuality / 100) : undefined;
     const dataUrl = exportCanvas.toDataURL(mime, quality);
 
     // Trigger download

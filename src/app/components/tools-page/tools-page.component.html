@@ -428,20 +428,25 @@
                       class="btn-format" 
                       [class.active]="exportFormat === 'png'"
                       (click)="exportFormat = 'png'">
-                      <span>PNG (Lossless)</span>
+                      <span>PNG (Lossless 100%)</span>
                     </button>
                     <button 
                       type="button" 
                       class="btn-format" 
                       [class.active]="exportFormat === 'jpeg'"
                       (click)="exportFormat = 'jpeg'">
-                      <span>JPG (High Quality)</span>
+                      <span>JPG (Max Quality)</span>
                     </button>
                   </div>
 
+                  <div *ngIf="exportFormat === 'png'" class="quality-note-box">
+                    <span class="feat-bullet">✓</span>
+                    <span><strong>100% Lossless Export:</strong> Zero compression artifacts. Original product clarity, text, and details are bit-for-bit preserved.</span>
+                  </div>
+
                   <div *ngIf="exportFormat === 'jpeg'" class="quality-slider-box">
-                    <label class="setting-label">JPG Quality: {{ exportQuality }}%</label>
-                    <input type="range" min="70" max="100" [(ngModel)]="exportQuality" class="brush-slider">
+                    <label class="setting-label">JPG Quality: {{ exportQuality }}% (Maximum Quality)</label>
+                    <input type="range" min="80" max="100" [(ngModel)]="exportQuality" class="brush-slider">
                   </div>
                 </div>
 

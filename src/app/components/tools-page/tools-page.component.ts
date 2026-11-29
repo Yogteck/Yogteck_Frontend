@@ -762,7 +762,10 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private async callBackendCleanup(image: string, mask: string): Promise<any> {
+    const backendBase = this.contact.backendContactApi ? this.contact.backendContactApi.split('/api/')[0] : 'https://yogteck-backend.vercel.app';
     const endpoints = [
+      `${backendBase}/api/tools/image-cleanup`,
+      'https://yogteck-backend.vercel.app/api/tools/image-cleanup',
       '/api/tools/image-cleanup',
       'http://localhost:5000/api/tools/image-cleanup'
     ];

@@ -250,7 +250,7 @@
                 </div>
                 <span class="progress-percentage">{{ processingProgress }}%</span>
                 
-                <p class="processing-note">Preserving core product geometry, text typography, and copyright watermarks...</p>
+                <p class="processing-note">Preserving core product geometry, text typography, and natural surface lighting...</p>
               </div>
             </div>
 
@@ -295,10 +295,12 @@
                 <!-- Background: After (Cleaned) Image -->
                 <img [src]="processedImage" alt="Cleaned Image After AI Retouch" class="slider-img img-after">
 
-                <!-- Foreground: Before (Original) Image clipped by slider position -->
-                <div class="slider-clip-wrapper" [style.width.%]="sliderPosition">
-                  <img [src]="uploadedImage" alt="Original Image Before Retouch" class="slider-img img-before">
-                </div>
+                <!-- Foreground: Before (Original) Image clipped cleanly with CSS clip-path (prevents any distortion or squishing) -->
+                <img 
+                  [src]="uploadedImage" 
+                  alt="Original Image Before Retouch" 
+                  class="slider-img img-before"
+                  [style.clip-path]="'inset(0 ' + (100 - sliderPosition) + '% 0 0)'">
 
                 <!-- Draggable Divider Line & Handle -->
                 <div class="slider-divider" [style.left.%]="sliderPosition">

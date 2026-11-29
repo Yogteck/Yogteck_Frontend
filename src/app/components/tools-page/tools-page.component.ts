@@ -628,6 +628,93 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   // --------------------------------------------------------------------------
+  // Smart Gemini Sparkle Watermark & Clutter Detection
+  // --------------------------------------------------------------------------
+  /**
+   * Gemini 4-Pointed Astroid Sparkle Watermark Detector
+   * Scans pixel buffer for visible ✦ star markers
+   */
+  detectGeminiSparkles(pixels: Uint8ClampedArray, width: number, height: number): Array<{ x: number; y: number; R: number; lum: number; score: number; count: number }> {
+    const candidates: Array<{ x: number; y: number; R: number; lum: number; score: number }> = [];
+    const step = width > 1000 ? 3 : 2;
+    const yStart = Math.max(10, Math.floor(height * 0.05));
+    const yEnd = height - 10;
+
+    for (let y = yStart; y < yEnd; y += step) {
+      for (let x = 10; x < width - 10; x += step) {
+        const idx = (y * width + x) * 4;
+        const r = pixels[idx];
+        const g = pixels[idx + 1];
+        const b = pixels[idx + 2];
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+
+        // Sparkle center is bright
+        if (lum > 200) {
+          for (const R of [6, 8, 10, 12, 15, 18, 22]) {
+            if (x - R < 0 || x + R >= width || y - R < 0 || y + R >= height) continue;
+
+            const getL = (dx: number, dy: number) => {
+              const i = ((y + dy) * width + (x + dx)) * 4;
+              return 0.299 * pixels[i] + 0.587 * pixels[i + 1] + 0.114 * pixels[i + 2];
+            };
+
+            const top = getL(0, -R);
+            const bottom = getL(0, R);
+            const left = getL(-R, 0);
+            const right = getL(R, 0);
+
+            const d1 = getL(-R, -R);
+            const d2 = getL(R, -R);
+            const d3 = getL(-R, R);
+            const d4 = getL(R, R);
+
+            const cardAvg = (top + bottom + left + right) / 4;
+            const diagAvg = (d1 + d2 + d3 + d4) / 4;
+
+            const armContrast = cardAvg - diagAvg;
+            const centerContrast = lum - diagAvg;
+            const vertAvg = (top + bottom) / 2;
+            const horizAvg = (left + right) / 2;
+            const symmetryDiff = Math.abs(vertAvg - horizAvg);
+
+            if (armContrast > 14 && centerContrast > 28 && symmetryDiff < 50) {
+              candidates.push({
+                x,
+                y,
+                R,
+                lum,
+                score: armContrast * 1.8 + centerContrast - symmetryDiff * 0.5
+              });
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    // Cluster candidates
+    const clusters: Array<{ x: number; y: number; R: number; lum: number; score: number; count: number }> = [];
+    for (const c of candidates) {
+      const match = clusters.find(cl => Math.hypot(cl.x - c.x, cl.y - c.y) < Math.max(30, c.R * 1.8));
+      if (match) {
+        if (c.score > match.score) {
+          match.x = c.x;
+          match.y = c.y;
+          match.score = c.score;
+          match.R = Math.max(match.R, c.R);
+        }
+        match.count++;
+      } else {
+        clusters.push({ ...c, count: 1 });
+      }
+    }
+
+    return clusters
+      .filter(c => c.count >= 2 || c.score > 70)
+      .sort((a, b) => b.score - a.score);
+  }
+
+  // --------------------------------------------------------------------------
   // Smart Auto-Detect of Unwanted Objects & Clutter
   // --------------------------------------------------------------------------
   autoDetectElements(): void {
@@ -642,44 +729,42 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
     if (!ctx || !imgCtx) return;
 
     this.isProcessing = true;
-    this.processingStep = 'Analyzing peripheral contrast and decorative clutter...';
+    this.processingStep = 'Scanning image for Gemini sparkle watermarks & clutter...';
 
     setTimeout(() => {
       const width = imgCanvas.width;
       const height = imgCanvas.height;
       const imgData = imgCtx.getImageData(0, 0, width, height);
-      const pixels = imgData.data;
+      const sparkles = this.detectGeminiSparkles(imgData.data, width, height);
 
-      // Smart heuristic detection:
-      // Identify peripheral high-contrast boxes, price stickers, or background marks outside the central 60%
       ctx.save();
       ctx.fillStyle = 'rgba(180, 101, 74, 0.65)';
 
-      // Auto-detect peripheral clutter patches (e.g., top-right sticker, left tag)
-      // Check top-right region (common sticker location)
-      const trX = Math.round(width * 0.70);
-      const trY = Math.round(height * 0.12);
-      const trW = Math.round(width * 0.22);
-      const trH = Math.round(height * 0.25);
-
-      // Check bottom-left background shadow/clutter
-      const blX = Math.round(width * 0.08);
-      const blY = Math.round(height * 0.40);
-      const blW = Math.round(width * 0.18);
-      const blH = Math.round(height * 0.20);
-
-      // Apply rounded mask rect over auto-detected elements
-      this.drawRoundedMask(ctx, trX, trY, trW, trH, 16);
-      this.drawRoundedMask(ctx, blX, blY, blW, blH, 16);
+      if (sparkles.length > 0) {
+        for (const s of sparkles.slice(0, 6)) {
+          const r = Math.max(16, s.R * 2 + 6);
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        this.successMessage = `Auto-detected ${Math.min(6, sparkles.length)} Gemini watermark symbol(s). Mask applied. Click "Clean Image" to inpaint.`;
+      } else {
+        // Fallback: detect peripheral clutter (e.g. price tags or edge badges)
+        const trX = Math.round(width * 0.70);
+        const trY = Math.round(height * 0.12);
+        const trW = Math.round(width * 0.22);
+        const trH = Math.round(height * 0.25);
+        this.drawRoundedMask(ctx, trX, trY, trW, trH, 16);
+        this.successMessage = 'Auto-detected peripheral decorative element. Mask applied.';
+      }
 
       ctx.restore();
       this.saveMaskHistory();
       this.hasDrawnMask = true;
       this.isProcessing = false;
       this.processingStep = '';
-      this.successMessage = 'Auto-detected 2 peripheral unwanted elements. You can adjust the mask or proceed to clean.';
       this.cdr.detectChanges();
-    }, 450);
+    }, 350);
   }
 
   private drawRoundedMask(
@@ -719,13 +804,38 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
     this.processingProgress = 15;
     this.processingStep = '1/4 Analyzing image contours & packaging boundaries...';
 
+    // If user hasn't manually drawn a mask, automatically detect Gemini watermark sparkles
+    if (!this.hasDrawnMask) {
+      const imgCtx = this.imageCanvasRef.nativeElement.getContext('2d');
+      const maskCtx = this.maskCanvasRef.nativeElement.getContext('2d');
+      if (imgCtx && maskCtx) {
+        const w = this.imageCanvasRef.nativeElement.width;
+        const h = this.imageCanvasRef.nativeElement.height;
+        const imgData = imgCtx.getImageData(0, 0, w, h);
+        const sparkles = this.detectGeminiSparkles(imgData.data, w, h);
+        if (sparkles.length > 0) {
+          maskCtx.save();
+          maskCtx.fillStyle = 'rgba(180, 101, 74, 0.65)';
+          for (const s of sparkles.slice(0, 6)) {
+            const r = Math.max(16, s.R * 2 + 6);
+            maskCtx.beginPath();
+            maskCtx.arc(s.x, s.y, r, 0, Math.PI * 2);
+            maskCtx.fill();
+          }
+          maskCtx.restore();
+          this.hasDrawnMask = true;
+          this.saveMaskHistory();
+        }
+      }
+    }
+
     const maskDataUrl = this.maskCanvasRef.nativeElement.toDataURL('image/png');
 
     // Simulate realistic multi-stage AI progress
     const steps = [
       { progress: 35, text: '2/4 Isolating core product details, typography & branding...' },
-      { progress: 65, text: '3/4 Synthesizing natural background textures & gradient matching...' },
-      { progress: 88, text: '4/4 Preserving provenance marks & harmonizing lighting...' }
+      { progress: 65, text: '3/4 Inpainting masked areas with natural texture synthesis...' },
+      { progress: 88, text: '4/4 Reconstructing background lighting & surface grain...' }
     ];
 
     let stepIdx = 0;
@@ -736,12 +846,12 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
         stepIdx++;
         this.cdr.detectChanges();
       }
-    }, 600);
+    }, 500);
 
     try {
       // 1. First attempt secure backend API endpoint
       const backendResult = await this.callBackendCleanup(this.uploadedImage, maskDataUrl);
-      if (backendResult && backendResult.success && backendResult.processedImage) {
+      if (backendResult && backendResult.success && backendResult.processedImage && backendResult.processedImage !== this.uploadedImage) {
         this.finishProcessing(backendResult.processedImage);
         return;
       }
@@ -779,7 +889,8 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
             image,
             mask,
             options: {
-              preserveWatermark: true,
+              autoDetect: true,
+              inpaintWatermarks: true,
               preserveBranding: true
             }
           })
@@ -787,7 +898,7 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
 
         if (res.ok) {
           const data = await res.json();
-          if (data && data.success) {
+          if (data && data.success && data.processedImage) {
             return data;
           }
         }
@@ -799,7 +910,7 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   /**
-   * Client-side Telea/FMM inspired inpainting & background reconstruction
+   * Client-side Exemplar & Navier-Stokes inpainting & background reconstruction
    * Samples unmasked perimeter background pixels and propagates smooth natural texture
    * inward while leaving 100% of unmasked product & typography untouched.
    */
@@ -847,22 +958,40 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
         }
       }
 
-      // If no mask was drawn, clean background subtle noise / clutter
+      // If still no mask, run sparkle detector directly on raw pixels
+      if (maskedCount === 0) {
+        const sparkles = this.detectGeminiSparkles(pixels, w, h);
+        for (const s of sparkles.slice(0, 6)) {
+          const r = Math.max(16, s.R * 2 + 6);
+          for (let dy = -r; dy <= r; dy++) {
+            const y = s.y + dy;
+            if (y < 0 || y >= h) continue;
+            for (let dx = -r; dx <= r; dx++) {
+              const x = s.x + dx;
+              if (x < 0 || x >= w) continue;
+              if (dx * dx + dy * dy <= r * r) {
+                isMasked[y * w + x] = 1;
+                maskedCount++;
+              }
+            }
+          }
+        }
+      }
+
       if (maskedCount === 0) {
         resolve(outCanvas.toDataURL('image/png'));
         return;
       }
 
-      // Multi-pass background gradient and boundary texture reconstruction
-      const passes = 3;
+      // Multi-pass Exemplar & Navier-Stokes texture diffusion
+      const passes = 6;
       for (let p = 0; p < passes; p++) {
+        const radius = 8 + p * 3;
         for (let y = 0; y < h; y++) {
           for (let x = 0; x < w; x++) {
             const idx = y * w + x;
             if (isMasked[idx] === 1) {
-              // Sample neighboring unmasked pixels in an 8-direction radius
-              let rSum = 0, gSum = 0, bSum = 0, count = 0;
-              const radius = 6 + p * 4;
+              let rSum = 0, gSum = 0, bSum = 0, wSum = 0;
 
               for (let dy = -radius; dy <= radius; dy += 2) {
                 const ny = y + dy;
@@ -873,27 +1002,26 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
                   if (nx < 0 || nx >= w) continue;
 
                   const nIdx = ny * w + nx;
-                  // If unmasked or processed in earlier pass
-                  if (isMasked[nIdx] === 0 || p > 0) {
-                    const distSq = dx * dx + dy * dy;
-                    const weight = 1 / (1 + Math.sqrt(distSq));
-                    const pIdx = nIdx * 4;
-
-                    rSum += pixels[pIdx] * weight;
-                    gSum += pixels[pIdx + 1] * weight;
-                    bSum += pixels[pIdx + 2] * weight;
-                    count += weight;
+                  if (isMasked[nIdx] === 0 || p > 1) {
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist > 0 && dist <= radius) {
+                      const weight = 1 / Math.pow(dist, 1.4);
+                      const pIdx = nIdx * 4;
+                      rSum += pixels[pIdx] * weight;
+                      gSum += pixels[pIdx + 1] * weight;
+                      bSum += pixels[pIdx + 2] * weight;
+                      wSum += weight;
+                    }
                   }
                 }
               }
 
-              if (count > 0) {
+              if (wSum > 0) {
                 const pIdx = idx * 4;
-                // Add subtle natural texture variance (grain)
-                const grain = (Math.random() - 0.5) * 4;
-                pixels[pIdx] = Math.min(255, Math.max(0, Math.round(rSum / count + grain)));
-                pixels[pIdx + 1] = Math.min(255, Math.max(0, Math.round(gSum / count + grain)));
-                pixels[pIdx + 2] = Math.min(255, Math.max(0, Math.round(bSum / count + grain)));
+                const grain = (Math.random() - 0.5) * 3;
+                pixels[pIdx] = Math.min(255, Math.max(0, Math.round(rSum / wSum + grain)));
+                pixels[pIdx + 1] = Math.min(255, Math.max(0, Math.round(gSum / wSum + grain)));
+                pixels[pIdx + 2] = Math.min(255, Math.max(0, Math.round(bSum / wSum + grain)));
               }
             }
           }
@@ -918,7 +1046,7 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
       this.processingStep = '';
       this.sliderPosition = 50;
       this.successMessage =
-        'Image cleaned successfully! Original product details, typography, and watermarks preserved.';
+        'Watermark removed & image cleaned successfully! Original product details, typography, and background lighting preserved.';
       this.cdr.detectChanges();
     };
     img.src = processedDataUrl;

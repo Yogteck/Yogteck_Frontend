@@ -631,25 +631,18 @@
   height: 100%;
   object-fit: contain;
   display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
 }
 
-.slider-clip-wrapper {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  overflow: hidden;
-  z-index: 10;
+.img-after {
+  z-index: 1;
 }
 
-.slider-clip-wrapper .img-before {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-  max-width: none;
-  object-fit: contain;
+.img-before {
+  z-index: 2;
+  will-change: clip-path;
 }
 
 .slider-divider {

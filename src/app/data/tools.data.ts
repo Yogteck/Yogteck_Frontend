@@ -27,10 +27,10 @@ export const YOGTECK_TOOLS: YogteckTool[] = [
     description: 'Smart AI-powered cleanup tool that erases unwanted objects, decorative clutter, and photo blemishes with natural background reconstruction while preserving your product packaging, branding, and text intact.',
     features: [
       'Drag-and-drop JPG, JPEG, PNG, WEBP upload',
-      'Smart Auto-Detect for unwanted elements & clutter',
+      'Smart Auto-Detect for Gemini sparkle watermarks & clutter',
       'Manual precision brush with custom size & eraser',
       'Natural AI background reconstruction & texture matching',
-      'Preserves original product, packaging, text & watermarks',
+      'Preserves original product packaging, logos, typography & faces',
       'Real-time interactive before/after split slider & side-by-side view',
       'Preserves original dimensions with custom resizing presets',
       'Lossless PNG & high-quality JPG downloads'

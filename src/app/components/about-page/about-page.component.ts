@@ -54,8 +54,9 @@ export class AboutPageComponent implements OnInit {
     const organizationSchema = {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "Yogteck Business Solution",
-      "alternateName": "YogTeck",
+      "@id": "https://yogteck.com/#organization",
+      "name": "Yogteck Business Solutions",
+      "alternateName": ["Yogteck", "YogTeck", "Yogteck Business Solution", "yogteck.com", "Eogtech"],
       "url": "https://yogteck.com/",
       "logo": "https://yogteck.com/favicon-512x512.png",
       "telephone": "+91-8299209905",
@@ -73,7 +74,9 @@ export class AboutPageComponent implements OnInit {
     const localBusinessSchema = {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
-      "name": "Yogteck Business Solution",
+      "@id": "https://yogteck.com/#localbusiness",
+      "name": "Yogteck Business Solutions",
+      "alternateName": ["Yogteck", "YogTeck", "yogteck.com", "Eogtech"],
       "image": "https://yogteck.com/favicon-512x512.png",
       "telephone": "+91-8299209905",
       "email": "yogteck@gmail.com",

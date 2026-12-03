@@ -166,9 +166,13 @@ export class HomeComponent implements OnInit {
   ];
 
   ngOnInit(): void {
-    if (typeof document !== 'undefined') {
-      document.title = 'Yogteck - Web Design, Custom Software & Digital Services in Kanpur';
-    }
+    const graphSchema = this.seoService.buildAgencyGraphSchema();
+    this.seoService.setCanonicalPageSeo({
+      title: 'Software & Web Development | YogTeck Business Solution',
+      description: 'YogTeck builds high-performance custom software, cloud ERP, billing suites, and mobile apps for manufacturing, retail, and real estate businesses in India.',
+      canonicalUrl: 'https://yogteck.com/',
+      jsonLdSchemas: [graphSchema]
+    });
   }
 
   openQuoteModal(serviceTitle?: string): void {

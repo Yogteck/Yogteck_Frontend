@@ -56,7 +56,9 @@ export class ContactPageComponent implements OnInit {
     const localBusinessSchema = {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
-      "name": "Yogteck Business Solution",
+      "@id": "https://yogteck.com/#localbusiness",
+      "name": "Yogteck Business Solutions",
+      "alternateName": ["Yogteck", "YogTeck", "Yogteck Business Solution", "yogteck.com", "Eogtech"],
       "image": "https://yogteck.com/favicon-512x512.png",
       "telephone": "+91-8299209905",
       "email": "yogteck@gmail.com",
@@ -78,8 +80,8 @@ export class ContactPageComponent implements OnInit {
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        "opens": "09:00",
-        "closes": "20:00"
+        "opens": "09:30",
+        "closes": "19:00"
       }
     };
 

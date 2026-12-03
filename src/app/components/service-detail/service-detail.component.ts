@@ -118,11 +118,15 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
     const serviceSchema = {
       "@context": "https://schema.org",
       "@type": "Service",
+      "@id": `${canonicalUrl}#service`,
+      "name": data.title,
       "serviceType": data.title,
-      "inLanguage": currentLocale.htmlLang || "en",
+      "inLanguage": currentLocale.htmlLang || "en-IN",
       "provider": {
         "@type": "Organization",
-        "name": "Yogteck Business Solution",
+        "@id": "https://yogteck.com/#organization",
+        "name": "Yogteck Business Solutions",
+        "alternateName": ["Yogteck", "YogTeck", "Yogteck Business Solution", "yogteck.com", "Eogtech"],
         "url": "https://yogteck.com/",
         "logo": "https://yogteck.com/favicon-512x512.png",
         "telephone": "+91-8299209905",
@@ -137,17 +141,10 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
         }
       },
       "areaServed": [
-        { "@type": "Country", "name": "United States" },
-        { "@type": "Country", "name": "United Kingdom" },
-        { "@type": "Country", "name": "Canada" },
-        { "@type": "Country", "name": "Australia" },
-        { "@type": "Country", "name": "Germany" },
-        { "@type": "Country", "name": "Singapore" },
-        { "@type": "Country", "name": "Philippines" },
-        { "@type": "Country", "name": "United Arab Emirates" },
-        { "@type": "Country", "name": "Japan" },
-        { "@type": "Country", "name": "South Korea" },
-        { "@type": "Country", "name": "India" }
+        { "@type": "Country", "name": "India" },
+        { "@type": "State", "name": "Uttar Pradesh" },
+        { "@type": "City", "name": "Kanpur" },
+        { "@type": "City", "name": "Lucknow" }
       ],
       "description": data.metaDescription
     };

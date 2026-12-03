@@ -12,46 +12,202 @@ const DOMAIN = 'https://yogteck.com';
 // ══════════════════════════════════════════════════════════════════════════
 // CANONICAL ENTITY & NAP DATA (Kanpur Headquarters)
 // ══════════════════════════════════════════════════════════════════════════
-const ORG_SCHEMA = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+const WEBSITE_SCHEMA_NODE = {
+  '@type': 'WebSite',
+  '@id': `${DOMAIN}/#website`,
+  url: `${DOMAIN}/`,
+  name: 'Yogteck Business Solutions',
+  alternateName: ['Yogteck', 'YogTeck', 'Yogteck Business Solution', 'yogteck.com', 'Eogtech'],
+  description:
+    'Yogteck Business Solutions builds custom websites, ASP.NET Core, Angular and Node.js applications, Flutter mobile apps, REST APIs, cloud/VPS deployments, and SEO & digital marketing solutions across India.',
+  inLanguage: 'en-IN',
+  publisher: {
+    '@id': `${DOMAIN}/#organization`
+  }
+};
+
+const ORG_SCHEMA_NODE = {
+  '@type': 'Organization',
   '@id': `${DOMAIN}/#organization`,
-  name: 'YogTeck Business Solution',
-  alternateName: 'YogTeck',
-  url: DOMAIN,
-  logo: `${DOMAIN}/assets/images/logo.png`,
-  image: `${DOMAIN}/assets/images/og-image.jpg`,
-  description: 'Custom software development, cloud ERP platforms, WhatsApp marketing tools, and web applications company headquartered in Kanpur, Uttar Pradesh, India.',
-  telephone: '+91 8299209905',
-  email: 'official@yogteck.com',
+  name: 'Yogteck Business Solutions',
+  alternateName: ['Yogteck', 'YogTeck', 'Yogteck Business Solution', 'yogteck.com', 'Eogtech'],
+  url: `${DOMAIN}/`,
+  logo: {
+    '@type': 'ImageObject',
+    '@id': `${DOMAIN}/#logo`,
+    url: `${DOMAIN}/favicon-512x512.png`,
+    contentUrl: `${DOMAIN}/favicon-512x512.png`,
+    width: 512,
+    height: 512,
+    caption: 'Yogteck Business Solutions'
+  },
+  image: `${DOMAIN}/assets/images/hero-bg.jpg`,
+  description:
+    'Practical, business-focused web development, mobile application engineering, custom software, and digital growth agency headquartered in Kanpur Nagar, Uttar Pradesh, serving local, regional, and pan-India businesses.',
+  telephone: '+91-8299209905',
+  email: 'yogteck@gmail.com',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '302/2, Mangla Vihar 2, New PAC Line',
-    addressLocality: 'Kanpur',
+    addressLocality: 'Kanpur Nagar',
     addressRegion: 'Uttar Pradesh',
     postalCode: '208015',
     addressCountry: 'IN'
   },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: '26.4499',
-    longitude: '80.3319'
-  },
-  openingHoursSpecification: [
+  areaServed: [
+    { '@type': 'Country', name: 'India' },
+    { '@type': 'State', name: 'Uttar Pradesh' },
+    { '@type': 'City', name: 'Kanpur' },
+    { '@type': 'City', name: 'Lucknow' }
+  ],
+  knowsAbout: [
+    'ASP.NET Core',
+    'Angular',
+    'Node.js',
+    'WordPress',
+    'REST APIs',
+    'PostgreSQL',
+    'MySQL',
+    'Cloud and VPS Deployments',
+    'Flutter Android App Development',
+    'Search Engine Optimization (SEO)',
+    'Digital Marketing',
+    'Meta Ads Lead Generation',
+    'E-Commerce Development',
+    'E-Commerce Seller Onboarding and Catalog Support',
+    'Custom ERP and GST Billing Software'
+  ],
+  contactPoint: [
     {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '09:30',
-      closes: '19:00'
+      '@type': 'ContactPoint',
+      telephone: '+91-8299209905',
+      email: 'yogteck@gmail.com',
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Hindi']
+    },
+    {
+      '@type': 'ContactPoint',
+      telephone: '+91-8299209905',
+      email: 'official@yogteck.com',
+      contactType: 'sales',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Hindi']
     }
   ],
-  priceRange: '₹₹',
-  areaServed: ['Kanpur', 'Lucknow', 'Uttar Pradesh', 'Delhi NCR', 'Rajasthan', 'Gujarat', 'Madhya Pradesh', 'Chandigarh', 'Maharashtra', 'Karnataka'],
   sameAs: [
     'https://www.linkedin.com/company/yogteck',
     'https://github.com/yogteck',
-    'https://maps.google.com/?cid=yogteck-kanpur'
+    'https://maps.google.com/?q=YogTeck+Business+Solution+Kanpur'
   ]
+};
+
+const CORE_SERVICES_NODE = {
+  '@type': 'Service',
+  '@id': `${DOMAIN}/#services`,
+  name: 'Custom Web Development, Mobile Apps & Digital Marketing Services',
+  alternateName: [
+    'Yogteck Software & Digital Solutions',
+    'Eogtech Web & App Development'
+  ],
+  serviceType: 'Custom Web Development, Mobile App Development, Software Engineering & Digital Growth',
+  url: `${DOMAIN}/services/website-development`,
+  description:
+    'End-to-end custom web development (ASP.NET Core, Angular, Node.js, WordPress, REST APIs, databases, cloud/VPS deployments), Flutter Android mobile apps, and digital marketing (SEO, Meta Ads lead generation, and e-commerce seller onboarding/catalog support) across India.',
+  provider: {
+    '@id': `${DOMAIN}/#organization`
+  },
+  areaServed: [
+    { '@type': 'Country', name: 'India' },
+    { '@type': 'State', name: 'Uttar Pradesh' },
+    { '@type': 'City', name: 'Kanpur' },
+    { '@type': 'City', name: 'Lucknow' }
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    '@id': `${DOMAIN}/#offer-catalog`,
+    name: 'Yogteck Business Solutions Service Catalog',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Custom Web Development',
+          alternateName: [
+            'Website Designing & Redesign',
+            'ASP.NET Core, Angular & Node.js Web Applications',
+            'WordPress, REST API & Cloud/VPS Deployment'
+          ],
+          serviceType: 'Custom Web Development',
+          url: `${DOMAIN}/services/website-development`,
+          description:
+            'Responsive business websites and full-stack web applications built with ASP.NET Core, Angular, Node.js, WordPress, REST APIs, PostgreSQL/MySQL databases, and secure cloud or VPS deployments.'
+        }
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Custom Software, ERP & Billing Systems',
+          alternateName: [
+            'Custom Software Development',
+            'Cloud ERP & Inventory Management',
+            'GST Billing & Business Management Software'
+          ],
+          serviceType: 'Custom Software & ERP Engineering',
+          url: `${DOMAIN}/services/custom-software-development`,
+          description:
+            'Tailored cloud business software, REST APIs, database backends, Cloud ERP (/services/erp-software), GST billing & POS (/services/billing-software), and CRM workflow systems (/services/business-software).'
+        }
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Mobile App Development',
+          alternateName: [
+            'Flutter Android App Development',
+            'Android & Cross-Platform Mobile Applications'
+          ],
+          serviceType: 'Mobile App Development',
+          url: `${DOMAIN}/services/mobile-app-development`,
+          description:
+            'Business-focused Android and cross-platform mobile apps engineered with Flutter and React Native, featuring REST API synchronization, UPI payment integrations, push notifications, and offline-first workflows.'
+        }
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Digital Marketing, SEO & Meta Ads Lead Generation',
+          alternateName: [
+            'SEO & Digital Growth Services',
+            'Local & National SEO Optimization',
+            'Meta Ads Lead Generation'
+          ],
+          serviceType: 'SEO & Digital Marketing',
+          url: `${DOMAIN}/services/seo-digital-growth`,
+          description:
+            'Search engine optimization (SEO), Google Business Profile ranking, digital marketing strategy, and Meta Ads lead generation campaigns for local, regional, and pan-India businesses.'
+        }
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'E-Commerce Development, Seller Onboarding & Catalog Support',
+          alternateName: [
+            'E-Commerce Storefronts & Catalog Management',
+            'Marketplace Seller Onboarding & Product Catalog Support'
+          ],
+          serviceType: 'E-Commerce Development & Seller Support',
+          url: `${DOMAIN}/services/ecommerce-development`,
+          description:
+            'Custom e-commerce storefronts with UPI/Razorpay checkout and shipping sync alongside practical marketplace seller onboarding, SKU/catalog structuring, and product listing optimization.'
+        }
+      }
+    ]
+  }
 };
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -939,31 +1095,52 @@ const PAGES_DATA = [
 ];
 
 // ══════════════════════════════════════════════════════════════════════════
-// BUILD JSON-LD STRUCTURED DATA
+// BUILD JSON-LD STRUCTURED DATA (@graph)
 // ══════════════════════════════════════════════════════════════════════════
 function generateJsonLd(page) {
   const pageUrl = page.path ? `${DOMAIN}/${page.path}` : `${DOMAIN}/`;
-  const schemas = [];
+  const graph = [WEBSITE_SCHEMA_NODE, ORG_SCHEMA_NODE];
 
-  // 1. Organization / LocalBusiness
-  if (page.isHeadquarters || page.path === '') {
-    schemas.push(ORG_SCHEMA);
-  } else {
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      '@id': `${DOMAIN}/#organization`,
-      name: 'YogTeck Business Solution',
-      url: DOMAIN,
-      logo: `${DOMAIN}/assets/images/logo.png`,
-      telephone: '+91 8299209905',
-      email: 'official@yogteck.com'
+  // 1. Homepage: full Service + OfferCatalog + LocalBusiness HQ details
+  if (page.path === '') {
+    graph.push(CORE_SERVICES_NODE);
+  }
+
+  // 2. Kanpur HQ Location Page: ProfessionalService with geo & hours
+  if (page.isHeadquarters) {
+    graph.push({
+      '@type': 'ProfessionalService',
+      '@id': `${DOMAIN}/#localbusiness`,
+      name: 'Yogteck Business Solutions',
+      alternateName: ['Yogteck', 'YogTeck', 'yogteck.com', 'Eogtech'],
+      url: pageUrl,
+      image: `${DOMAIN}/assets/images/hero-bg.jpg`,
+      telephone: '+91-8299209905',
+      email: 'yogteck@gmail.com',
+      priceRange: '₹₹',
+      address: ORG_SCHEMA_NODE.address,
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: '26.4499',
+        longitude: '80.3319'
+      },
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+          opens: '09:30',
+          closes: '19:00'
+        }
+      ],
+      parentOrganization: {
+        '@id': `${DOMAIN}/#organization`
+      }
     });
   }
 
-  // 2. Breadcrumbs
+  // 3. Breadcrumbs
   const breadcrumbItems = [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: DOMAIN }
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${DOMAIN}/` }
   ];
   if (page.path) {
     const segments = page.path.split('/');
@@ -990,41 +1167,37 @@ function generateJsonLd(page) {
       });
     }
   }
-  schemas.push({
-    '@context': 'https://schema.org',
+  graph.push({
     '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumb`,
     itemListElement: breadcrumbItems
   });
 
-  // 3. Service Schema
+  // 4. Service Schema (individual Service & Location-Service pages)
   if (page.type === 'Service') {
-    schemas.push({
-      '@context': 'https://schema.org',
+    graph.push({
       '@type': 'Service',
       '@id': `${pageUrl}#service`,
       name: page.serviceType || page.h1,
+      alternateName: ['Yogteck', 'Yogteck Business Solutions', 'Eogtech'],
       description: page.description,
+      url: pageUrl,
       provider: {
-        '@type': 'LocalBusiness',
-        name: 'YogTeck Business Solution',
-        url: DOMAIN,
-        telephone: '+91 8299209905',
-        address: ORG_SCHEMA.address
+        '@id': `${DOMAIN}/#organization`
       },
       areaServed: page.path.includes('lucknow') ? [{ '@type': 'City', name: 'Lucknow' }] :
                   page.path.includes('raebareli') ? [{ '@type': 'City', name: 'Raebareli' }] :
                   page.path.includes('kanpur') ? [{ '@type': 'City', name: 'Kanpur' }] :
                   page.path.includes('uttar-pradesh') ? [{ '@type': 'State', name: 'Uttar Pradesh' }] :
                   [
-                    { '@type': 'City', name: 'Kanpur' },
-                    { '@type': 'City', name: 'Lucknow' },
+                    { '@type': 'Country', name: 'India' },
                     { '@type': 'State', name: 'Uttar Pradesh' },
-                    { '@type': 'AdministrativeArea', name: 'Delhi NCR' },
-                    { '@type': 'Country', name: 'India' }
+                    { '@type': 'City', name: 'Kanpur' },
+                    { '@type': 'City', name: 'Lucknow' }
                   ],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Software Services',
+        name: `${page.serviceType || page.h1} Offerings`,
         itemListElement: [
           {
             '@type': 'Offer',
@@ -1039,10 +1212,9 @@ function generateJsonLd(page) {
     });
   }
 
-  // 4. SoftwareApplication Schema
+  // 5. SoftwareApplication Schema
   if (page.type === 'SoftwareApplication') {
-    schemas.push({
-      '@context': 'https://schema.org',
+    graph.push({
       '@type': 'SoftwareApplication',
       '@id': `${pageUrl}#software`,
       name: page.h1,
@@ -1056,22 +1228,19 @@ function generateJsonLd(page) {
       },
       description: page.description,
       publisher: {
-        '@type': 'Organization',
-        name: 'YogTeck Business Solution',
-        url: DOMAIN
+        '@id': `${DOMAIN}/#organization`
       }
     });
   }
 
-  // 5. BlogPosting Schema (Task 3)
+  // 6. BlogPosting Schema
   if (page.type === 'BlogPosting') {
-    schemas.push({
-      '@context': 'https://schema.org',
+    graph.push({
       '@type': 'BlogPosting',
       '@id': `${pageUrl}#article`,
       headline: page.h1,
       description: page.description,
-      image: `${DOMAIN}/assets/images/og-image.jpg`,
+      image: `${DOMAIN}/assets/images/hero-bg.jpg`,
       datePublished: '2026-10-24',
       dateModified: '2026-10-28',
       author: {
@@ -1080,13 +1249,7 @@ function generateJsonLd(page) {
         jobTitle: 'Founder & Lead Architect, YogTeck'
       },
       publisher: {
-        '@type': 'Organization',
-        name: 'YogTeck Business Solution',
-        url: DOMAIN,
-        logo: {
-          '@type': 'ImageObject',
-          url: `${DOMAIN}/assets/images/logo.png`
-        }
+        '@id': `${DOMAIN}/#organization`
       },
       mainEntityOfPage: {
         '@type': 'WebPage',
@@ -1095,10 +1258,9 @@ function generateJsonLd(page) {
     });
   }
 
-  // 6. FAQPage Schema
+  // 7. FAQPage Schema
   if (page.faqs && page.faqs.length > 0) {
-    schemas.push({
-      '@context': 'https://schema.org',
+    graph.push({
       '@type': 'FAQPage',
       '@id': `${pageUrl}#faq`,
       mainEntity: page.faqs.map(faq => ({
@@ -1112,7 +1274,10 @@ function generateJsonLd(page) {
     });
   }
 
-  return JSON.stringify(schemas, null, 2);
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': graph
+  }, null, 2);
 }
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -1219,7 +1384,7 @@ async function runPrerender() {
   const cleanBase = baseTemplate
     .replace(/<html[^>]*lang=["'][^"']*["']/i, '<html lang="en-IN"')
     .replace(/<link\s+rel=["']alternate["'][\s\S]*?>/gi, '')
-    .replace(/<script\s+type=["']application\/ld\+json["']>[\s\S]*?<\/script>/gi, '')
+    .replace(/<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '')
     .replace(/<meta\s+property=["']og:[\s\S]*?>/gi, '')
     .replace(/<meta\s+name=["']twitter:[\s\S]*?>/gi, '')
     .replace(/<meta\s+name=["']robots["'][\s\S]*?>/gi, '');
@@ -1263,7 +1428,7 @@ async function runPrerender() {
     }
 
     // Inject Meta Robots & Open Graph / Twitter Tags (Zero untranslated hreflangs)
-    const ogImage = `${DOMAIN}/assets/images/og-image.jpg`;
+    const ogImage = `${DOMAIN}/assets/images/hero-bg.jpg`;
     const metaTags = `
   ${robotsDirectives}
   <meta property="og:type" content="website">
@@ -1276,7 +1441,7 @@ async function runPrerender() {
   <meta name="twitter:title" content="${page.title}">
   <meta name="twitter:description" content="${page.description}">
   <meta name="twitter:image" content="${ogImage}">
-  <script type="application/ld+json">
+  <script type="application/ld+json" data-dynamic-seo="true">
 ${jsonLdContent}
   </script>
 </head>`;

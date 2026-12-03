@@ -84,8 +84,8 @@ export class SeoService {
     // Remove any untranslated alternate hreflang tags
     this.updateHreflangTags('');
 
-    // Injected JSON-LD
-    if (config.jsonLdSchemas && config.jsonLdSchemas.length > 0) {
+    // Injected JSON-LD (always replace/clear dynamic scripts so stale route schemas do not persist)
+    if (config.jsonLdSchemas !== undefined) {
       this.injectJsonLd(config.jsonLdSchemas);
     }
   }
@@ -137,7 +137,7 @@ export class SeoService {
     this.updateHreflangTags('');
 
     // 5. Injected JSON-LD Structured Data
-    if (config.jsonLdSchemas && config.jsonLdSchemas.length > 0) {
+    if (config.jsonLdSchemas !== undefined) {
       this.injectJsonLd(config.jsonLdSchemas);
     }
   }
@@ -226,6 +226,220 @@ export class SeoService {
   }
 
   /**
+   * Builds the canonical Agency @graph JSON-LD (WebSite, Organization, Service + OfferCatalog)
+   */
+  public buildAgencyGraphSchema(): object {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          '@id': `${this.defaultDomain}/#website`,
+          url: `${this.defaultDomain}/`,
+          name: 'Yogteck Business Solutions',
+          alternateName: [
+            'Yogteck',
+            'YogTeck',
+            'Yogteck Business Solution',
+            'yogteck.com',
+            'Eogtech'
+          ],
+          description:
+            'Yogteck Business Solutions builds custom websites, ASP.NET Core, Angular and Node.js applications, Flutter mobile apps, REST APIs, cloud/VPS deployments, and SEO & digital marketing solutions across India.',
+          inLanguage: 'en-IN',
+          publisher: {
+            '@id': `${this.defaultDomain}/#organization`
+          }
+        },
+        {
+          '@type': 'Organization',
+          '@id': `${this.defaultDomain}/#organization`,
+          name: 'Yogteck Business Solutions',
+          alternateName: [
+            'Yogteck',
+            'YogTeck',
+            'Yogteck Business Solution',
+            'yogteck.com',
+            'Eogtech'
+          ],
+          url: `${this.defaultDomain}/`,
+          logo: {
+            '@type': 'ImageObject',
+            '@id': `${this.defaultDomain}/#logo`,
+            url: `${this.defaultDomain}/favicon-512x512.png`,
+            contentUrl: `${this.defaultDomain}/favicon-512x512.png`,
+            width: 512,
+            height: 512,
+            caption: 'Yogteck Business Solutions'
+          },
+          image: `${this.defaultDomain}/assets/images/hero-bg.jpg`,
+          description:
+            'Practical, business-focused web development, mobile application engineering, custom software, and digital growth agency headquartered in Kanpur Nagar, Uttar Pradesh, serving local, regional, and pan-India businesses.',
+          telephone: '+91-8299209905',
+          email: 'yogteck@gmail.com',
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: '302/2, Mangla Vihar 2, New PAC Line',
+            addressLocality: 'Kanpur Nagar',
+            addressRegion: 'Uttar Pradesh',
+            postalCode: '208015',
+            addressCountry: 'IN'
+          },
+          areaServed: [
+            { '@type': 'Country', name: 'India' },
+            { '@type': 'State', name: 'Uttar Pradesh' },
+            { '@type': 'City', name: 'Kanpur' },
+            { '@type': 'City', name: 'Lucknow' }
+          ],
+          knowsAbout: [
+            'ASP.NET Core',
+            'Angular',
+            'Node.js',
+            'WordPress',
+            'REST APIs',
+            'PostgreSQL',
+            'MySQL',
+            'Cloud and VPS Deployments',
+            'Flutter Android App Development',
+            'Search Engine Optimization (SEO)',
+            'Digital Marketing',
+            'Meta Ads Lead Generation',
+            'E-Commerce Development',
+            'E-Commerce Seller Onboarding and Catalog Support',
+            'Custom ERP and GST Billing Software'
+          ],
+          contactPoint: [
+            {
+              '@type': 'ContactPoint',
+              telephone: '+91-8299209905',
+              email: 'yogteck@gmail.com',
+              contactType: 'customer service',
+              areaServed: 'IN',
+              availableLanguage: ['English', 'Hindi']
+            },
+            {
+              '@type': 'ContactPoint',
+              telephone: '+91-8299209905',
+              email: 'official@yogteck.com',
+              contactType: 'sales',
+              areaServed: 'IN',
+              availableLanguage: ['English', 'Hindi']
+            }
+          ],
+          sameAs: Object.values(CONTACT_CONFIG.socialLinks || {}).filter(Boolean)
+        },
+        {
+          '@type': 'Service',
+          '@id': `${this.defaultDomain}/#services`,
+          name: 'Custom Web Development, Mobile Apps & Digital Marketing Services',
+          alternateName: [
+            'Yogteck Software & Digital Solutions',
+            'Eogtech Web & App Development'
+          ],
+          serviceType: 'Custom Web Development, Mobile App Development, Software Engineering & Digital Growth',
+          url: `${this.defaultDomain}/services/website-development`,
+          description:
+            'End-to-end custom web development (ASP.NET Core, Angular, Node.js, WordPress, REST APIs, databases, cloud/VPS deployments), Flutter Android mobile apps, and digital marketing (SEO, Meta Ads lead generation, and e-commerce seller onboarding/catalog support) across India.',
+          provider: {
+            '@id': `${this.defaultDomain}/#organization`
+          },
+          areaServed: [
+            { '@type': 'Country', name: 'India' },
+            { '@type': 'State', name: 'Uttar Pradesh' },
+            { '@type': 'City', name: 'Kanpur' },
+            { '@type': 'City', name: 'Lucknow' }
+          ],
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            '@id': `${this.defaultDomain}/#offer-catalog`,
+            name: 'Yogteck Business Solutions Service Catalog',
+            itemListElement: [
+              {
+                '@type': 'Offer',
+                itemOffered: {
+                  '@type': 'Service',
+                  name: 'Custom Web Development',
+                  alternateName: [
+                    'Website Designing & Redesign',
+                    'ASP.NET Core, Angular & Node.js Web Applications',
+                    'WordPress, REST API & Cloud/VPS Deployment'
+                  ],
+                  serviceType: 'Custom Web Development',
+                  url: `${this.defaultDomain}/services/website-development`,
+                  description:
+                    'Responsive business websites and full-stack web applications built with ASP.NET Core, Angular, Node.js, WordPress, REST APIs, PostgreSQL/MySQL databases, and secure cloud or VPS deployments.'
+                }
+              },
+              {
+                '@type': 'Offer',
+                itemOffered: {
+                  '@type': 'Service',
+                  name: 'Custom Software, ERP & Billing Systems',
+                  alternateName: [
+                    'Custom Software Development',
+                    'Cloud ERP & Inventory Management',
+                    'GST Billing & Business Management Software'
+                  ],
+                  serviceType: 'Custom Software & ERP Engineering',
+                  url: `${this.defaultDomain}/services/custom-software-development`,
+                  description:
+                    'Tailored cloud business software, REST APIs, database backends, Cloud ERP (/services/erp-software), GST billing & POS (/services/billing-software), and CRM workflow systems (/services/business-software).'
+                }
+              },
+              {
+                '@type': 'Offer',
+                itemOffered: {
+                  '@type': 'Service',
+                  name: 'Mobile App Development',
+                  alternateName: [
+                    'Flutter Android App Development',
+                    'Android & Cross-Platform Mobile Applications'
+                  ],
+                  serviceType: 'Mobile App Development',
+                  url: `${this.defaultDomain}/services/mobile-app-development`,
+                  description:
+                    'Business-focused Android and cross-platform mobile apps engineered with Flutter and React Native, featuring REST API synchronization, UPI payment integrations, push notifications, and offline-first workflows.'
+                }
+              },
+              {
+                '@type': 'Offer',
+                itemOffered: {
+                  '@type': 'Service',
+                  name: 'Digital Marketing, SEO & Meta Ads Lead Generation',
+                  alternateName: [
+                    'SEO & Digital Growth Services',
+                    'Local & National SEO Optimization',
+                    'Meta Ads Lead Generation'
+                  ],
+                  serviceType: 'SEO & Digital Marketing',
+                  url: `${this.defaultDomain}/services/seo-digital-growth`,
+                  description:
+                    'Search engine optimization (SEO), Google Business Profile ranking, digital marketing strategy, and Meta Ads lead generation campaigns for local, regional, and pan-India businesses.'
+                }
+              },
+              {
+                '@type': 'Offer',
+                itemOffered: {
+                  '@type': 'Service',
+                  name: 'E-Commerce Development, Seller Onboarding & Catalog Support',
+                  alternateName: [
+                    'E-Commerce Storefronts & Catalog Management',
+                    'Marketplace Seller Onboarding & Product Catalog Support'
+                  ],
+                  serviceType: 'E-Commerce Development & Seller Support',
+                  url: `${this.defaultDomain}/services/ecommerce-development`,
+                  description:
+                    'Custom e-commerce storefronts with UPI/Razorpay checkout and shipping sync alongside practical marketplace seller onboarding, SKU/catalog structuring, and product listing optimization.'
+                }
+              }
+            ]
+          }
+        }
+      ]
+    };
+  }
+
+  /**
    * Build complete standard schemas for a localized page
    */
   public buildStandardSchemas(options: {
@@ -243,26 +457,23 @@ export class SeoService {
     const websiteSchema = {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "Yogteck Business Solution",
-      "alternateName": "YOGTECK",
-      "url": `${this.defaultDomain}/${localeConfig.code}/`,
-      "inLanguage": localeConfig.htmlLang,
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": `${this.defaultDomain}/${localeConfig.code}/?s={search_term_string}`,
-        "query-input": "required name=search_term_string"
-      }
+      "@id": `${this.defaultDomain}/#website`,
+      "name": "Yogteck Business Solutions",
+      "alternateName": ["Yogteck", "YogTeck", "Yogteck Business Solution", "yogteck.com", "Eogtech"],
+      "url": `${this.defaultDomain}/`,
+      "inLanguage": localeConfig.htmlLang
     };
 
     // 2. Organization Schema
     const organizationSchema = {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "Yogteck Business Solution",
-      "alternateName": "YOGTECK",
-      "url": `${this.defaultDomain}/${localeConfig.code}/`,
+      "@id": `${this.defaultDomain}/#organization`,
+      "name": "Yogteck Business Solutions",
+      "alternateName": ["Yogteck", "YogTeck", "Yogteck Business Solution", "yogteck.com", "Eogtech"],
+      "url": `${this.defaultDomain}/`,
       "logo": `${this.defaultDomain}/favicon-512x512.png`,
-      "image": `${this.defaultDomain}/favicon-512x512.png`,
+      "image": `${this.defaultDomain}/assets/images/hero-bg.jpg`,
       "telephone": "+91-8299209905",
       "email": "yogteck@gmail.com",
       "address": {
@@ -287,14 +498,14 @@ export class SeoService {
     const professionalServiceSchema = {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
-      "name": "Yogteck Business Solution",
-      "alternateName": "YOGTECK",
-      "image": `${this.defaultDomain}/favicon-512x512.png`,
+      "name": "Yogteck Business Solutions",
+      "alternateName": ["Yogteck", "YogTeck", "yogteck.com", "Eogtech"],
+      "image": `${this.defaultDomain}/assets/images/hero-bg.jpg`,
       "url": pageUrl,
       "telephone": "+91-8299209905",
       "email": "yogteck@gmail.com",
       "priceRange": "$$",
-      "areaServed": ["Kanpur", "Lucknow", "Uttar Pradesh", "Delhi NCR", "Rajasthan", "Gujarat", "Madhya Pradesh", "Chandigarh", "Maharashtra", "Karnataka"],
+      "areaServed": ["Kanpur", "Lucknow", "Uttar Pradesh", "India"],
       "inLanguage": localeConfig.htmlLang,
       "description": pageDescription,
       "address": {
@@ -313,8 +524,8 @@ export class SeoService {
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        "opens": "09:00",
-        "closes": "20:00"
+        "opens": "09:30",
+        "closes": "19:00"
       }
     };
 

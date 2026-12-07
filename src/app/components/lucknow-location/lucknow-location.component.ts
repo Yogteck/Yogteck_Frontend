@@ -55,8 +55,8 @@ export class LucknowLocationComponent implements OnInit {
     ];
 
     const breadcrumbSchema = {
-      "@context": "https://schema.org",
       "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -74,19 +74,14 @@ export class LucknowLocationComponent implements OnInit {
     };
 
     const serviceSchema = {
-      "@context": "https://schema.org",
       "@type": "Service",
-      "name": "Yogteck Business Solution - Lucknow Services",
+      "@id": `${canonicalUrl}#service`,
+      "name": "Yogteck Business Solutions - Lucknow IT & Software Services",
       "serviceType": "IT & Software Development",
       "url": canonicalUrl,
+      "inLanguage": "en-IN",
       "description": data.metaDescription,
-      "provider": {
-        "@type": "Organization",
-        "name": "Yogteck Business Solution",
-        "url": "https://yogteck.com/",
-        "telephone": "+91-8299209905",
-        "email": "yogteck@gmail.com"
-      },
+      "provider": { "@id": "https://yogteck.com/#localbusiness" },
       "areaServed": {
         "@type": "City",
         "name": "Lucknow"
@@ -94,8 +89,8 @@ export class LucknowLocationComponent implements OnInit {
     };
 
     const faqSchema = {
-      "@context": "https://schema.org",
       "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
       "mainEntity": data.faqs.map(faq => ({
         "@type": "Question",
         "name": faq.question,

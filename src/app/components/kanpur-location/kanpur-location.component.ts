@@ -54,10 +54,10 @@ export class KanpurLocationComponent implements OnInit {
       { label: 'Kanpur Software Company' }
     ];
 
-    // Schema: BreadcrumbList, LocalBusiness, FAQPage
+    // Schema: BreadcrumbList, FAQPage (SeoService adds unified WebSite + Organization/ProfessionalService #localbusiness)
     const breadcrumbSchema = {
-      "@context": "https://schema.org",
       "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -74,41 +74,21 @@ export class KanpurLocationComponent implements OnInit {
       ]
     };
 
-    const localBusinessSchema = {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Yogteck Business Solution",
-      "alternateName": "YogTeck",
-      "image": "https://yogteck.com/favicon-512x512.png",
+    const serviceSchema = {
+      "@type": "Service",
+      "@id": `${canonicalUrl}#service`,
+      "name": "IT, Software & Digital Growth Services in Kanpur",
+      "serviceType": "Custom Software, Web Development, Flutter Mobile Apps & Local SEO",
       "url": canonicalUrl,
-      "telephone": "+91-8299209905",
-      "email": "yogteck@gmail.com",
-      "priceRange": "$$",
       "description": data.metaDescription,
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "302/2, Mangla Vihar 2, New PAC Line",
-        "addressLocality": "Kanpur Nagar",
-        "addressRegion": "Uttar Pradesh",
-        "postalCode": "208015",
-        "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "26.4499",
-        "longitude": "80.3319"
-      },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        "opens": "09:00",
-        "closes": "20:00"
-      }
+      "inLanguage": "en-IN",
+      "provider": { "@id": "https://yogteck.com/#localbusiness" },
+      "areaServed": [{ "@type": "City", "name": "Kanpur" }]
     };
 
     const faqSchema = {
-      "@context": "https://schema.org",
       "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
       "mainEntity": data.faqs.map(faq => ({
         "@type": "Question",
         "name": faq.question,
@@ -123,7 +103,7 @@ export class KanpurLocationComponent implements OnInit {
       title: data.metaTitle,
       description: data.metaDescription,
       canonicalUrl: canonicalUrl,
-      jsonLdSchemas: [breadcrumbSchema, localBusinessSchema, faqSchema]
+      jsonLdSchemas: [breadcrumbSchema, serviceSchema, faqSchema]
     });
 
     if (typeof window !== 'undefined') {

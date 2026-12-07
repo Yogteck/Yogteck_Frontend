@@ -100,8 +100,8 @@ export class BlogPageComponent implements OnInit, OnDestroy {
     const canonicalUrl = 'https://yogteck.com/blog';
 
     const breadcrumbSchema = {
-      "@context": "https://schema.org",
       "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yogteck.com/" },
         { "@type": "ListItem", "position": 2, "name": "Blog", "item": canonicalUrl }
@@ -109,16 +109,18 @@ export class BlogPageComponent implements OnInit, OnDestroy {
     };
 
     const blogSchema = {
-      "@context": "https://schema.org",
       "@type": "Blog",
-      "name": "YogTeck Engineering & Growth Blog",
+      "@id": `${canonicalUrl}#blog`,
+      "name": "Yogteck Business Solutions Engineering & Growth Blog",
       "url": canonicalUrl,
-      "description": "Engineering insights, software architecture guides, and digital business growth strategies by YogTeck Business Solution."
+      "inLanguage": "en-IN",
+      "description": "Engineering insights, software architecture guides, and digital business growth strategies by Yogteck Business Solutions.",
+      "publisher": { "@id": "https://yogteck.com/#localbusiness" }
     };
 
     this.seoService.setCanonicalPageSeo({
-      title: 'Engineering & Business Blog | YogTeck Business Solution',
-      description: 'Practical software engineering guides, GST billing insights, ERP architecture, and Local SEO strategies for Indian MSMEs by YogTeck Business Solution.',
+      title: 'Engineering & Tech Insights | YogTeck Business Solution',
+      description: 'Read technical guides, cloud architecture case studies, GST billing tips, and digital growth strategies published by the software engineering team at YogTeck.',
       canonicalUrl: canonicalUrl,
       jsonLdSchemas: [breadcrumbSchema, blogSchema]
     });
@@ -140,8 +142,8 @@ export class BlogPageComponent implements OnInit, OnDestroy {
 
     const schemas: any[] = [
       {
-        "@context": "https://schema.org",
         "@type": "BreadcrumbList",
+        "@id": `${canonicalUrl}#breadcrumb`,
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yogteck.com/" },
           { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://yogteck.com/blog" },
@@ -149,11 +151,12 @@ export class BlogPageComponent implements OnInit, OnDestroy {
         ]
       },
       {
-        "@context": "https://schema.org",
         "@type": "BlogPosting",
+        "@id": `${canonicalUrl}#article`,
         "headline": post.h1,
         "description": post.metaDescription,
         "image": `https://yogteck.com${post.image}`,
+        "inLanguage": "en-IN",
         "datePublished": post.date,
         "dateModified": post.updated || post.date,
         "author": {
@@ -161,15 +164,7 @@ export class BlogPageComponent implements OnInit, OnDestroy {
           "name": post.author,
           "jobTitle": post.authorRole
         },
-        "publisher": {
-          "@type": "Organization",
-          "name": "YogTeck Business Solution",
-          "url": "https://yogteck.com",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://yogteck.com/assets/images/logo.png"
-          }
-        },
+        "publisher": { "@id": "https://yogteck.com/#localbusiness" },
         "mainEntityOfPage": {
           "@type": "WebPage",
           "@id": canonicalUrl
@@ -179,8 +174,8 @@ export class BlogPageComponent implements OnInit, OnDestroy {
 
     if (post.faq && post.faq.length > 0) {
       schemas.push({
-        "@context": "https://schema.org",
         "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
         "mainEntity": post.faq.map(f => ({
           "@type": "Question",
           "name": f.question,

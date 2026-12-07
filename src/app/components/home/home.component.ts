@@ -167,11 +167,18 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
     const graphSchema = this.seoService.buildAgencyGraphSchema();
+    const breadcrumbSchema = {
+      '@type': 'BreadcrumbList',
+      '@id': 'https://yogteck.com/#breadcrumb',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://yogteck.com/' }
+      ]
+    };
     this.seoService.setCanonicalPageSeo({
       title: 'Software & Web Development | YogTeck Business Solution',
       description: 'YogTeck builds high-performance custom software, cloud ERP, billing suites, and mobile apps for manufacturing, retail, and real estate businesses in India.',
       canonicalUrl: 'https://yogteck.com/',
-      jsonLdSchemas: [graphSchema]
+      jsonLdSchemas: [graphSchema, breadcrumbSchema]
     });
   }
 

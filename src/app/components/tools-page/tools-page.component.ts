@@ -201,8 +201,8 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
     ];
 
     const breadcrumbSchema = {
-      '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
       'itemListElement': [
         { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://yogteck.com/' },
         { '@type': 'ListItem', 'position': 2, 'name': 'Tools', 'item': 'https://yogteck.com/tools' },
@@ -213,19 +213,27 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
     };
 
     const toolSchema = {
-      '@context': 'https://schema.org',
       '@type': 'WebApplication',
+      '@id': `${canonicalUrl}#webapp`,
       'name': 'YogTeck AI Image Cleanup',
       'applicationCategory': 'MultimediaApplication',
       'operatingSystem': 'Web, All Modern Browsers',
-      'url': 'https://yogteck.com/tools',
-      'description': 'AI-powered image cleanup and object removal tool by YogTeck. Remove unwanted objects, background clutter, and decorative elements with natural background reconstruction while preserving product details.'
+      'inLanguage': 'en-IN',
+      'url': canonicalUrl,
+      'description': 'AI-powered image cleanup and object removal tool by Yogteck Business Solutions. Remove unwanted objects, background clutter, and decorative elements with natural background reconstruction while preserving product details.',
+      'offers': {
+        '@type': 'Offer',
+        'price': '0',
+        'priceCurrency': 'INR',
+        'availability': 'https://schema.org/InStock'
+      },
+      'provider': { '@id': 'https://yogteck.com/#localbusiness' }
     };
 
     this.seoService.setCanonicalPageSeo({
       title: toolTitle
         ? `${toolTitle} | Smart Retouch & Cleanup | YogTeck Tools`
-        : 'YogTeck Tools | Smart AI-Powered Image & Business Utilities',
+        : 'YogTeck Tools | Smart AI-Powered Utilities',
       description:
         'YogTeck Tools: Smart AI-powered tools to make your work easier. Try our AI Image Cleanup to remove unwanted objects and reconstruct natural backgrounds with product preservation.',
       canonicalUrl: canonicalUrl,
@@ -246,8 +254,8 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
     ];
 
     const breadcrumbSchema = {
-      '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
       'itemListElement': [
         { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://yogteck.com/' },
         { '@type': 'ListItem', 'position': 2, 'name': 'Tools', 'item': 'https://yogteck.com/tools' },
@@ -256,20 +264,44 @@ export class ToolsPageComponent implements OnInit, AfterViewInit, OnDestroy {
     };
 
     const softwareSchema = {
-      '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
+      '@id': `${canonicalUrl}#software`,
       'name': `YogTeck ${tool.title}`,
       'applicationCategory': 'BusinessApplication',
       'operatingSystem': 'Web, Windows, macOS, Android, iOS',
+      'inLanguage': 'en-IN',
       'url': canonicalUrl,
-      'description': tool.metaDescription
+      'description': tool.metaDescription,
+      'offers': {
+        '@type': 'Offer',
+        'priceCurrency': 'INR',
+        'availability': 'https://schema.org/InStock',
+        'description': 'Custom quotation and monthly INR plans in India.'
+      },
+      'publisher': { '@id': 'https://yogteck.com/#localbusiness' }
     };
+
+    const schemas: any[] = [breadcrumbSchema, softwareSchema];
+    if (this.toolProductData?.faqs && this.toolProductData.faqs.length > 0) {
+      schemas.push({
+        '@type': 'FAQPage',
+        '@id': `${canonicalUrl}#faq`,
+        'mainEntity': this.toolProductData.faqs.map(faq => ({
+          '@type': 'Question',
+          'name': faq.question,
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': faq.answer
+          }
+        }))
+      });
+    }
 
     this.seoService.setCanonicalPageSeo({
       title: tool.metaTitle,
       description: tool.metaDescription,
       canonicalUrl: canonicalUrl,
-      jsonLdSchemas: [breadcrumbSchema, softwareSchema]
+      jsonLdSchemas: schemas
     });
 
     if (typeof window !== 'undefined') {

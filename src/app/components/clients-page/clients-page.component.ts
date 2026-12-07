@@ -47,7 +47,7 @@ export class ClientsPageComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private router: Router,
     private seoService: SeoService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.routeSub = this.route.paramMap.subscribe(params => {
@@ -76,27 +76,43 @@ export class ClientsPageComponent implements OnInit, OnDestroy {
     ];
 
     const breadcrumbSchema = {
-      "@context": "https://schema.org",
       "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yogteck.com/" },
         { "@type": "ListItem", "position": 2, "name": "Our Clients", "item": canonicalUrl }
       ]
     };
 
-    const organizationSchema = {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Yogteck Business Solution",
-      "url": "https://yogteck.com/",
-      "logo": "https://yogteck.com/favicon-512x512.png"
+    const collectionSchema = {
+      "@type": "CollectionPage",
+      "@id": `${canonicalUrl}#collection`,
+      "url": canonicalUrl,
+      "name": "Our Clients & Software Projects | Yogteck Business Solutions",
+      "description": "Discover the Indian and international enterprises powered by Yogteck Business Solutions across real estate, healthcare, IT, and distribution.",
+      "inLanguage": "en-IN",
+      "about": { "@id": "https://yogteck.com/#localbusiness" },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": this.clients.map((c, idx) => ({
+          "@type": "ListItem",
+          "position": idx + 1,
+          "item": {
+            "@type": "CreativeWork",
+            "name": c.name,
+            "description": c.description,
+            ...(c.website ? { "url": c.website } : {}),
+            "creator": { "@id": "https://yogteck.com/#localbusiness" }
+          }
+        }))
+      }
     };
 
     this.seoService.setCanonicalPageSeo({
-      title: 'Our Clients | YogTeck Business Solution',
+      title: 'Our Clients & Software Projects | YogTeck Business Solution',
       description: 'Discover the ambitious enterprises and corporate partners powered by YogTeck Business Solution across real estate, healthcare, IT, and distribution.',
       canonicalUrl: canonicalUrl,
-      jsonLdSchemas: [breadcrumbSchema, organizationSchema]
+      jsonLdSchemas: [breadcrumbSchema, collectionSchema]
     });
 
     if (typeof window !== 'undefined') {
@@ -113,8 +129,8 @@ export class ClientsPageComponent implements OnInit, OnDestroy {
     ];
 
     const breadcrumbSchema = {
-      "@context": "https://schema.org",
       "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yogteck.com/" },
         { "@type": "ListItem", "position": 2, "name": "Our Clients", "item": "https://yogteck.com/clients" },
@@ -122,9 +138,28 @@ export class ClientsPageComponent implements OnInit, OnDestroy {
       ]
     };
 
+    const caseStudyArticleSchema = {
+      "@type": "Article",
+      "@id": `${canonicalUrl}#article`,
+      "headline": data.h1,
+      "description": data.metaDescription,
+      "image": "https://yogteck.com/assets/images/hero-bg.jpg",
+      "inLanguage": "en-IN",
+      "author": { "@id": "https://yogteck.com/#localbusiness" },
+      "publisher": { "@id": "https://yogteck.com/#localbusiness" },
+      "about": {
+        "@type": "Organization",
+        "name": data.companyName
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": canonicalUrl
+      }
+    };
+
     const faqSchema = {
-      "@context": "https://schema.org",
       "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
       "mainEntity": data.faqs.map(faq => ({
         "@type": "Question",
         "name": faq.question,
@@ -139,7 +174,7 @@ export class ClientsPageComponent implements OnInit, OnDestroy {
       title: data.metaTitle,
       description: data.metaDescription,
       canonicalUrl: canonicalUrl,
-      jsonLdSchemas: [breadcrumbSchema, faqSchema]
+      jsonLdSchemas: [breadcrumbSchema, caseStudyArticleSchema, faqSchema]
     });
 
     if (typeof window !== 'undefined') {

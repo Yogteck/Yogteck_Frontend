@@ -1,7 +1,6 @@
 import { Component, OnInit, OnDestroy, HostListener, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
-import { Title, Meta } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 
 import { NavbarComponent } from '../navbar/navbar.component';
@@ -10,6 +9,7 @@ import { QuoteModalComponent } from '../quote-modal/quote-modal.component';
 import { BreadcrumbsComponent, BreadcrumbItem } from '../breadcrumbs/breadcrumbs.component';
 import { OUR_PROJECTS_DATA, OurProjectItem } from '../../data/our-projects.data';
 import { CONTACT_CONFIG } from '../../data/contact.config';
+import { SeoService } from '../../services/seo.service';
 
 @Component({
   selector: 'app-our-projects-page',
@@ -26,10 +26,9 @@ import { CONTACT_CONFIG } from '../../data/contact.config';
   styleUrl: './our-projects-page.component.css'
 })
 export class OurProjectsPageComponent implements OnInit, OnDestroy {
-  private titleService = inject(Title);
-  private metaService = inject(Meta);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private seoService = inject(SeoService);
 
   contact = CONTACT_CONFIG;
   projects: OurProjectItem[] = OUR_PROJECTS_DATA;
@@ -74,26 +73,49 @@ export class OurProjectsPageComponent implements OnInit, OnDestroy {
   }
 
   private setupSeo(): void {
-    this.titleService.setTitle('Our Projects & Client Landing Pages | YogTeck Portfolio Gallery');
-    this.metaService.updateTag({
-      name: 'description',
-      content: 'Explore live landing page screenshots and real-world software engineered by YogTeck. E-commerce portals, real estate platforms, WhatsApp automation tools, and enterprise cloud ERP.'
-    });
-    this.metaService.updateTag({
-      name: 'keywords',
-      content: 'Yogteck projects, IT company portfolio Kanpur, YogKart, MMR Constructions, SoulGenie, HealthAndYoga, techAshvik, Akash Racks, live software projects'
-    });
-    this.metaService.updateTag({
-      property: 'og:title',
-      content: 'Our Projects & Client Landing Pages | YogTeck Portfolio Gallery'
-    });
-    this.metaService.updateTag({
-      property: 'og:description',
-      content: 'Explore verified live projects, e-commerce stores, and enterprise cloud portals designed and deployed by YogTeck.'
-    });
-    this.metaService.updateTag({
-      property: 'og:type',
-      content: 'website'
+    const canonicalUrl = 'https://yogteck.com/our-projects';
+
+    const breadcrumbSchema = {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://yogteck.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Our Projects', item: canonicalUrl }
+      ]
+    };
+
+    const collectionSchema = {
+      '@type': 'CollectionPage',
+      '@id': `${canonicalUrl}#collection`,
+      url: canonicalUrl,
+      name: 'Our Projects & Client Portfolio Gallery | Yogteck',
+      description:
+        'Live web, e-commerce, real estate, and cloud ERP projects engineered by Yogteck Business Solutions across India.',
+      inLanguage: 'en-IN',
+      about: { '@id': 'https://yogteck.com/#localbusiness' },
+      isPartOf: { '@id': 'https://yogteck.com/#website' },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: this.projects.map((p, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'CreativeWork',
+            name: p.title,
+            url: p.websiteUrl,
+            description: p.summary,
+            creator: { '@id': 'https://yogteck.com/#localbusiness' }
+          }
+        }))
+      }
+    };
+
+    this.seoService.setCanonicalPageSeo({
+      title: 'Our Projects & Client Portfolio Gallery | Yogteck',
+      description:
+        'Explore live web, e-commerce, real estate, and cloud ERP projects by Yogteck India including YogKart, MMR Constructions, Akash Racks, and techAshvik.',
+      canonicalUrl,
+      jsonLdSchemas: [breadcrumbSchema, collectionSchema]
     });
   }
 

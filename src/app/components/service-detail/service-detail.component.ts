@@ -89,10 +89,10 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
       { label: data.title }
     ];
 
-    // Build Structured Data (JSON-LD)
+    // Build Structured Data (JSON-LD) merged into unified @graph by SeoService
     const breadcrumbSchema = {
-      "@context": "https://schema.org",
       "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -116,42 +116,27 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
     };
 
     const serviceSchema = {
-      "@context": "https://schema.org",
       "@type": "Service",
       "@id": `${canonicalUrl}#service`,
       "name": data.title,
+      "alternateName": ["Yogteck", "Yogteck Business Solutions", "Eogtech"],
       "serviceType": data.title,
-      "inLanguage": currentLocale.htmlLang || "en-IN",
-      "provider": {
-        "@type": "Organization",
-        "@id": "https://yogteck.com/#organization",
-        "name": "Yogteck Business Solutions",
-        "alternateName": ["Yogteck", "YogTeck", "Yogteck Business Solution", "yogteck.com", "Eogtech"],
-        "url": "https://yogteck.com/",
-        "logo": "https://yogteck.com/favicon-512x512.png",
-        "telephone": "+91-8299209905",
-        "email": "yogteck@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "302/2, Mangla Vihar 2, New PAC Line",
-          "addressLocality": "Kanpur Nagar",
-          "addressRegion": "Uttar Pradesh",
-          "postalCode": "208015",
-          "addressCountry": "IN"
-        }
-      },
+      "url": canonicalUrl,
+      "inLanguage": "en-IN",
+      "provider": { "@id": "https://yogteck.com/#localbusiness" },
       "areaServed": [
         { "@type": "Country", "name": "India" },
         { "@type": "State", "name": "Uttar Pradesh" },
         { "@type": "City", "name": "Kanpur" },
-        { "@type": "City", "name": "Lucknow" }
+        { "@type": "City", "name": "Lucknow" },
+        { "@type": "City", "name": "Raebareli" }
       ],
       "description": data.metaDescription
     };
 
     const faqSchema = {
-      "@context": "https://schema.org",
       "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
       "mainEntity": data.faqs.map(faq => ({
         "@type": "Question",
         "name": faq.question,

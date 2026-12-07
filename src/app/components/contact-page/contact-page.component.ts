@@ -45,51 +45,30 @@ export class ContactPageComponent implements OnInit {
     const canonicalUrl = 'https://yogteck.com/contact';
 
     const breadcrumbSchema = {
-      "@context": "https://schema.org",
       "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yogteck.com/" },
         { "@type": "ListItem", "position": 2, "name": "Contact Us", "item": canonicalUrl }
       ]
     };
 
-    const localBusinessSchema = {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "@id": "https://yogteck.com/#localbusiness",
-      "name": "Yogteck Business Solutions",
-      "alternateName": ["Yogteck", "YogTeck", "Yogteck Business Solution", "yogteck.com", "Eogtech"],
-      "image": "https://yogteck.com/favicon-512x512.png",
-      "telephone": "+91-8299209905",
-      "email": "yogteck@gmail.com",
+    const contactPageSchema = {
+      "@type": "ContactPage",
+      "@id": `${canonicalUrl}#webpage`,
       "url": canonicalUrl,
-      "priceRange": "$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "302/2, Mangla Vihar 2, New PAC Line",
-        "addressLocality": "Kanpur Nagar",
-        "addressRegion": "Uttar Pradesh",
-        "postalCode": "208015",
-        "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "26.4499",
-        "longitude": "80.3319"
-      },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        "opens": "09:30",
-        "closes": "19:00"
-      }
+      "name": "Contact Us | Yogteck Business Solutions",
+      "description": "Contact Yogteck Business Solutions in Kanpur, India for custom software, web development, Flutter apps, SEO, and Meta Ads inquiries.",
+      "inLanguage": "en-IN",
+      "mainEntity": { "@id": "https://yogteck.com/#localbusiness" },
+      "isPartOf": { "@id": "https://yogteck.com/#website" }
     };
 
     this.seoService.setCanonicalPageSeo({
-      title: 'Contact Us | YogTeck Business Solution',
-      description: 'Contact YogTeck Business Solution in Kanpur, India. Call +91 8299209905, message via WhatsApp, or visit our registered office for web & software inquiries.',
+      title: 'Contact Software Engineers | YogTeck Business Solution',
+      description: 'Contact YogTeck in Kanpur for custom software, cloud ERP, or app development consultations. Speak directly with our software architects via call or email.',
       canonicalUrl: canonicalUrl,
-      jsonLdSchemas: [breadcrumbSchema, localBusinessSchema]
+      jsonLdSchemas: [breadcrumbSchema, contactPageSchema]
     });
 
     if (typeof window !== 'undefined') {

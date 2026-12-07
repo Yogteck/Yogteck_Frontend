@@ -66,12 +66,12 @@
         "description": "Yogteck Business Solutions builds custom websites, ASP.NET Core, Angular and Node.js applications, Flutter mobile apps, REST APIs, cloud/VPS deployments, and SEO & digital marketing solutions across India.",
         "inLanguage": "en-IN",
         "publisher": {
-          "@id": "https://yogteck.com/#organization"
+          "@id": "https://yogteck.com/#localbusiness"
         }
       },
       {
-        "@type": "Organization",
-        "@id": "https://yogteck.com/#organization",
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": "https://yogteck.com/#localbusiness",
         "name": "Yogteck Business Solutions",
         "alternateName": [
           "Yogteck",
@@ -84,16 +84,15 @@
         "logo": {
           "@type": "ImageObject",
           "@id": "https://yogteck.com/#logo",
-          "url": "https://yogteck.com/favicon-512x512.png",
-          "contentUrl": "https://yogteck.com/favicon-512x512.png",
-          "width": 512,
-          "height": 512,
+          "url": "https://yogteck.com/assets/logo/yogteck-logo.webp",
+          "contentUrl": "https://yogteck.com/assets/logo/yogteck-logo.webp",
           "caption": "Yogteck Business Solutions"
         },
         "image": "https://yogteck.com/assets/images/hero-bg.jpg",
-        "description": "Practical, business-focused web development, mobile application engineering, custom software, and digital growth agency headquartered in Kanpur Nagar, Uttar Pradesh, serving local, regional, and pan-India businesses.",
+        "description": "Practical, business-focused web development, Flutter mobile app engineering, custom software, Cloud ERP, SEO, Meta Ads lead generation, and e-commerce marketplace onboarding agency headquartered in Kanpur Nagar, Uttar Pradesh, serving clients across India.",
         "telephone": "+91-8299209905",
-        "email": "yogteck@gmail.com",
+        "email": "official@yogteck.com",
+        "priceRange": "₹₹",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "302/2, Mangla Vihar 2, New PAC Line",
@@ -102,23 +101,25 @@
           "postalCode": "208015",
           "addressCountry": "IN"
         },
-        "areaServed": [
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 26.4499,
+          "longitude": 80.3319
+        },
+        "openingHoursSpecification": [
           {
-            "@type": "Country",
-            "name": "India"
-          },
-          {
-            "@type": "State",
-            "name": "Uttar Pradesh"
-          },
-          {
-            "@type": "City",
-            "name": "Kanpur"
-          },
-          {
-            "@type": "City",
-            "name": "Lucknow"
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "09:30",
+            "closes": "19:00"
           }
+        ],
+        "areaServed": [
+          { "@type": "Country", "name": "India" },
+          { "@type": "State", "name": "Uttar Pradesh" },
+          { "@type": "City", "name": "Kanpur" },
+          { "@type": "City", "name": "Lucknow" },
+          { "@type": "City", "name": "Raebareli" }
         ],
         "knowsAbout": [
           "ASP.NET Core",
@@ -141,7 +142,7 @@
           {
             "@type": "ContactPoint",
             "telephone": "+91-8299209905",
-            "email": "yogteck@gmail.com",
+            "email": "official@yogteck.com",
             "contactType": "customer service",
             "areaServed": "IN",
             "availableLanguage": ["English", "Hindi"]
@@ -149,8 +150,8 @@
           {
             "@type": "ContactPoint",
             "telephone": "+91-8299209905",
-            "email": "official@yogteck.com",
-            "contactType": "sales",
+            "email": "yogteck@gmail.com",
+            "contactType": "technical support",
             "areaServed": "IN",
             "availableLanguage": ["English", "Hindi"]
           }
@@ -173,25 +174,14 @@
         "url": "https://yogteck.com/services/website-development",
         "description": "End-to-end custom web development (ASP.NET Core, Angular, Node.js, WordPress, REST APIs, databases, cloud/VPS deployments), Flutter Android mobile apps, and digital marketing (SEO, Meta Ads lead generation, and e-commerce seller onboarding/catalog support) across India.",
         "provider": {
-          "@id": "https://yogteck.com/#organization"
+          "@id": "https://yogteck.com/#localbusiness"
         },
         "areaServed": [
-          {
-            "@type": "Country",
-            "name": "India"
-          },
-          {
-            "@type": "State",
-            "name": "Uttar Pradesh"
-          },
-          {
-            "@type": "City",
-            "name": "Kanpur"
-          },
-          {
-            "@type": "City",
-            "name": "Lucknow"
-          }
+          { "@type": "Country", "name": "India" },
+          { "@type": "State", "name": "Uttar Pradesh" },
+          { "@type": "City", "name": "Kanpur" },
+          { "@type": "City", "name": "Lucknow" },
+          { "@type": "City", "name": "Raebareli" }
         ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",

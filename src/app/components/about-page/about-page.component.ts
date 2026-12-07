@@ -43,64 +43,30 @@ export class AboutPageComponent implements OnInit {
     const canonicalUrl = 'https://yogteck.com/about';
 
     const breadcrumbSchema = {
-      "@context": "https://schema.org",
       "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yogteck.com/" },
         { "@type": "ListItem", "position": 2, "name": "About Us", "item": canonicalUrl }
       ]
     };
 
-    const organizationSchema = {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "@id": "https://yogteck.com/#organization",
-      "name": "Yogteck Business Solutions",
-      "alternateName": ["Yogteck", "YogTeck", "Yogteck Business Solution", "yogteck.com", "Eogtech"],
-      "url": "https://yogteck.com/",
-      "logo": "https://yogteck.com/favicon-512x512.png",
-      "telephone": "+91-8299209905",
-      "email": "yogteck@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "302/2, Mangla Vihar 2, New PAC Line",
-        "addressLocality": "Kanpur Nagar",
-        "addressRegion": "Uttar Pradesh",
-        "postalCode": "208015",
-        "addressCountry": "IN"
-      }
-    };
-
-    const localBusinessSchema = {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "@id": "https://yogteck.com/#localbusiness",
-      "name": "Yogteck Business Solutions",
-      "alternateName": ["Yogteck", "YogTeck", "yogteck.com", "Eogtech"],
-      "image": "https://yogteck.com/favicon-512x512.png",
-      "telephone": "+91-8299209905",
-      "email": "yogteck@gmail.com",
-      "priceRange": "$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "302/2, Mangla Vihar 2, New PAC Line",
-        "addressLocality": "Kanpur Nagar",
-        "addressRegion": "Uttar Pradesh",
-        "postalCode": "208015",
-        "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "26.4499",
-        "longitude": "80.3319"
-      }
+    const aboutPageSchema = {
+      "@type": "AboutPage",
+      "@id": `${canonicalUrl}#webpage`,
+      "url": canonicalUrl,
+      "name": "About Us | Yogteck Business Solutions",
+      "description": "Learn about Yogteck Business Solutions, an IT & software engineering agency headquartered in Kanpur, Uttar Pradesh, serving businesses across India.",
+      "inLanguage": "en-IN",
+      "about": { "@id": "https://yogteck.com/#localbusiness" },
+      "isPartOf": { "@id": "https://yogteck.com/#website" }
     };
 
     this.seoService.setCanonicalPageSeo({
-      title: 'About Us | YogTeck Business Solution',
-      description: 'Learn about YogTeck Business Solution, an IT & software engineering company based in Kanpur, India. Our mission, engineering values, and leadership story.',
+      title: 'About Software Team & Firm | YogTeck Business Solution',
+      description: 'Learn about YogTeck Business Solution, our software engineering team in Kanpur, core values, technical architecture, and customer-first software delivery.',
       canonicalUrl: canonicalUrl,
-      jsonLdSchemas: [breadcrumbSchema, organizationSchema, localBusinessSchema]
+      jsonLdSchemas: [breadcrumbSchema, aboutPageSchema]
     });
 
     if (typeof window !== 'undefined') {

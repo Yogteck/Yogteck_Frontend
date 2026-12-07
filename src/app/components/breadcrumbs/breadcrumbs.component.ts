@@ -13,30 +13,28 @@ export interface BreadcrumbItem {
   imports: [CommonModule, RouterModule],
   template: `
     <nav class="breadcrumbs-nav" aria-label="Breadcrumb">
-      <ol class="breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
-        <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <a routerLink="/" itemprop="item" class="breadcrumb-link">
+      <ol class="breadcrumbs-list">
+        <li class="breadcrumb-item">
+          <a routerLink="/" class="breadcrumb-link">
             <svg class="home-icon" viewBox="0 0 20 20" fill="currentColor">
               <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
             </svg>
-            <span itemprop="name">Home</span>
+            <span>Home</span>
           </a>
-          <meta itemprop="position" content="1" />
         </li>
 
         @for (item of items; track item.label; let i = $index) {
           <li class="breadcrumb-separator" aria-hidden="true">
             <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
           </li>
-          <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <li class="breadcrumb-item">
             @if (item.url && i < items.length - 1) {
-              <a [routerLink]="item.url" itemprop="item" class="breadcrumb-link">
-                <span itemprop="name">{{ item.label }}</span>
+              <a [routerLink]="item.url" class="breadcrumb-link">
+                <span>{{ item.label }}</span>
               </a>
             } @else {
-              <span class="breadcrumb-current" itemprop="name" aria-current="page">{{ item.label }}</span>
+              <span class="breadcrumb-current" aria-current="page">{{ item.label }}</span>
             }
-            <meta itemprop="position" [attr.content]="i + 2" />
           </li>
         }
       </ol>

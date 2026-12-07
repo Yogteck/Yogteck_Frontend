@@ -22,30 +22,29 @@ const WEBSITE_SCHEMA_NODE = {
     'Yogteck Business Solutions builds custom websites, ASP.NET Core, Angular and Node.js applications, Flutter mobile apps, REST APIs, cloud/VPS deployments, and SEO & digital marketing solutions across India.',
   inLanguage: 'en-IN',
   publisher: {
-    '@id': `${DOMAIN}/#organization`
+    '@id': `${DOMAIN}/#localbusiness`
   }
 };
 
 const ORG_SCHEMA_NODE = {
-  '@type': 'Organization',
-  '@id': `${DOMAIN}/#organization`,
+  '@type': ['Organization', 'ProfessionalService'],
+  '@id': `${DOMAIN}/#localbusiness`,
   name: 'Yogteck Business Solutions',
   alternateName: ['Yogteck', 'YogTeck', 'Yogteck Business Solution', 'yogteck.com', 'Eogtech'],
   url: `${DOMAIN}/`,
   logo: {
     '@type': 'ImageObject',
     '@id': `${DOMAIN}/#logo`,
-    url: `${DOMAIN}/favicon-512x512.png`,
-    contentUrl: `${DOMAIN}/favicon-512x512.png`,
-    width: 512,
-    height: 512,
+    url: `${DOMAIN}/assets/logo/yogteck-logo.webp`,
+    contentUrl: `${DOMAIN}/assets/logo/yogteck-logo.webp`,
     caption: 'Yogteck Business Solutions'
   },
   image: `${DOMAIN}/assets/images/hero-bg.jpg`,
   description:
-    'Practical, business-focused web development, mobile application engineering, custom software, and digital growth agency headquartered in Kanpur Nagar, Uttar Pradesh, serving local, regional, and pan-India businesses.',
+    'Practical, business-focused web development, Flutter mobile app engineering, custom software, Cloud ERP, SEO, Meta Ads lead generation, and e-commerce marketplace onboarding agency headquartered in Kanpur Nagar, Uttar Pradesh, serving clients across India.',
   telephone: '+91-8299209905',
-  email: 'yogteck@gmail.com',
+  email: 'official@yogteck.com',
+  priceRange: '₹₹',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '302/2, Mangla Vihar 2, New PAC Line',
@@ -54,11 +53,25 @@ const ORG_SCHEMA_NODE = {
     postalCode: '208015',
     addressCountry: 'IN'
   },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 26.4499,
+    longitude: 80.3319
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '09:30',
+      closes: '19:00'
+    }
+  ],
   areaServed: [
     { '@type': 'Country', name: 'India' },
     { '@type': 'State', name: 'Uttar Pradesh' },
     { '@type': 'City', name: 'Kanpur' },
-    { '@type': 'City', name: 'Lucknow' }
+    { '@type': 'City', name: 'Lucknow' },
+    { '@type': 'City', name: 'Raebareli' }
   ],
   knowsAbout: [
     'ASP.NET Core',
@@ -81,7 +94,7 @@ const ORG_SCHEMA_NODE = {
     {
       '@type': 'ContactPoint',
       telephone: '+91-8299209905',
-      email: 'yogteck@gmail.com',
+      email: 'official@yogteck.com',
       contactType: 'customer service',
       areaServed: 'IN',
       availableLanguage: ['English', 'Hindi']
@@ -89,8 +102,8 @@ const ORG_SCHEMA_NODE = {
     {
       '@type': 'ContactPoint',
       telephone: '+91-8299209905',
-      email: 'official@yogteck.com',
-      contactType: 'sales',
+      email: 'yogteck@gmail.com',
+      contactType: 'technical support',
       areaServed: 'IN',
       availableLanguage: ['English', 'Hindi']
     }
@@ -115,13 +128,14 @@ const CORE_SERVICES_NODE = {
   description:
     'End-to-end custom web development (ASP.NET Core, Angular, Node.js, WordPress, REST APIs, databases, cloud/VPS deployments), Flutter Android mobile apps, and digital marketing (SEO, Meta Ads lead generation, and e-commerce seller onboarding/catalog support) across India.',
   provider: {
-    '@id': `${DOMAIN}/#organization`
+    '@id': `${DOMAIN}/#localbusiness`
   },
   areaServed: [
     { '@type': 'Country', name: 'India' },
     { '@type': 'State', name: 'Uttar Pradesh' },
     { '@type': 'City', name: 'Kanpur' },
-    { '@type': 'City', name: 'Lucknow' }
+    { '@type': 'City', name: 'Lucknow' },
+    { '@type': 'City', name: 'Raebareli' }
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -222,14 +236,10 @@ const PAGES_DATA = [
     path: '',
     title: 'Software & Web Development | YogTeck Business Solution',
     description: 'YogTeck builds high-performance custom software, cloud ERP, billing suites, and mobile apps for manufacturing, retail, and real estate businesses in India.',
-    h1: 'Custom Software, Cloud ERP & Modern Web Applications',
-    directAnswer: 'YogTeck Business Solution is a full-cycle software development and IT consulting agency headquartered in Kanpur, Uttar Pradesh. We design, engineer, and deploy high-speed web applications, enterprise cloud ERP systems, GST billing software, and custom mobile apps for businesses across India.',
+    h1: 'Scalable Web Design, Custom Software & Mobile Apps Built in Kanpur',
+    directAnswer: 'Yogteck Business Solutions is a full-cycle software development, web design, Flutter mobile app, and digital growth agency headquartered in Kanpur, Uttar Pradesh, serving local, regional, and pan-India businesses.',
     type: 'WebSite',
-    faqs: [
-      { q: 'What IT services does YogTeck provide?', a: 'YogTeck provides custom software development, cloud ERP implementation, mobile app development (Android & iOS), GST billing software, e-commerce stores, WhatsApp marketing tools, and technical SEO services.' },
-      { q: 'Where is YogTeck located and which areas do you serve?', a: 'YogTeck registered office is in Kanpur, Uttar Pradesh. We actively serve businesses locally in Kanpur, Lucknow, and Raebareli, as well as remotely across Noida, Delhi NCR, Gurugram, Pune, and Mumbai.' },
-      { q: 'What is the average project timeline for custom software?', a: 'Typical custom software MVPs and business tools are delivered in 3 to 8 weeks, depending on requirements, third-party integrations, and testing cycles.' }
-    ]
+    faqs: []
   },
 
   // ── 2. Pricing & Plans ───────────────────────────────────────────────────
@@ -238,43 +248,31 @@ const PAGES_DATA = [
     title: 'Pricing & Plans - Yogteck',
     description: 'Choose the plan that fits your business. Every Yogteck plan includes a free domain and free web hosting with clear, one-time pricing.',
     h1: 'Pricing & Plans',
-    directAnswer: 'Yogteck provides clear, one-time pricing for web and software development plans. Every plan includes a free domain and free web hosting, ranging from Starter Website at Rs. 9,999 to Custom Website at Rs. 29,999 and Business Suite at Rs. 60,000.',
-    type: 'WebPage',
-    faqs: [
-      { q: 'What is included in the Starter Website plan?', a: 'The Starter Website plan includes a ready 5-page website, professional website designing, a free domain, and free web hosting for Rs. 9,999 (one-time price).' },
-      { q: 'What is included in the Custom Website plan?', a: 'The Custom Website plan includes a fully customized website, all built-in features, a free domain, free web hosting, and unlimited bandwidth for Rs. 29,999 (one-time price).' },
-      { q: 'What is included in the Business Suite plan?', a: 'The Business Suite plan includes website, software, app, and marketing with all services free for 1 year, custom ERP software, mobile app, and SEO for Rs. 60,000 (one-time price).' }
-    ]
+    directAnswer: 'Yogteck provides clear, one-time pricing in INR for web and software development plans. Every plan includes a free domain and free web hosting, ranging from Starter Website at Rs. 9,999 to Custom Website at Rs. 29,999 and Business Suite at Rs. 60,000.',
+    type: 'PricingPage',
+    faqs: []
   },
 
   // ── 2b. Courses - Professional Internship & Training Programs ─────────────
   {
     path: 'courses',
-    title: 'Professional Internship & Technical Training Programs - Yogteck',
-    description: 'Turn your coding skills into real-world experience with YogTech. Practical 6-month & 12-month software internships and paid technical training programs in ASP.NET Core, Angular, Python, Cloud, and Databases.',
+    title: 'Software Internships & Technical Training | Yogteck',
+    description: 'Hands-on 6 & 12-month software internships and training in ASP.NET Core, Angular, Node.js, Flutter, PostgreSQL, and Cloud/VPS at Yogteck India.',
     h1: 'Turn Your Coding Skills Into Real-World Experience',
-    directAnswer: 'YogTech provides professional 6-month and 12-month software internship tracks with live project exposure under developer guidance, alongside structured paid technical training programs across backend, frontend, database, and cloud technologies.',
+    directAnswer: 'Yogteck provides professional 6-month and 12-month software internship tracks with live project exposure under developer guidance, alongside structured paid technical training programs across ASP.NET Core, Angular, Node.js, Flutter, PostgreSQL, and Cloud/VPS.',
     type: 'Course',
-    faqs: [
-      { q: 'What internship programs does YogTech offer?', a: 'YogTech offers 6-month and 12-month practical software development internships focusing on real-world development workflows, live project exposure, and API & database integration.' },
-      { q: 'Are YogTech technical training programs free or paid?', a: 'All YogTech technical training programs are paid enrollment programs with transparent fee structures shared upon enquiry.' },
-      { q: 'What technologies are covered in YogTech training programs?', a: 'Training spans ASP.NET Core, C#, Angular, Node.js, Python, Java, PostgreSQL, AWS, Linux VPS, Flutter, and AI & Data Analytics basics.' }
-    ]
+    faqs: []
   },
 
   // ── 2c. Our Projects - Live Portfolio & Landing Page Gallery ──────────────
   {
     path: 'our-projects',
-    title: 'Our Projects & Client Landing Pages - Yogteck Portfolio Gallery',
-    description: 'Explore live landing page screenshots and real-world software engineered by YogTeck. E-commerce portals, real estate platforms, WhatsApp automation tools, and enterprise cloud ERP.',
+    title: 'Our Projects & Client Portfolio Gallery | Yogteck',
+    description: 'Explore live web, e-commerce, real estate, and cloud ERP projects by Yogteck India including YogKart, MMR Constructions, Akash Racks, and techAshvik.',
     h1: 'Our Projects & Client Landing Pages',
-    directAnswer: 'YogTeck engineers mission-critical web applications, e-commerce stores, real estate portals, WhatsApp marketing tools, and cloud ERP systems for growing businesses across India including YogKart, MMR Constructions, SoulGenie, HealthAndYoga, techAshvik, and Akash Racks.',
-    type: 'CollectionPage',
-    faqs: [
-      { q: 'What types of software projects does YogTeck engineer?', a: 'YogTeck designs and develops full-scale e-commerce storefronts, corporate & real estate web portals, WhatsApp marketing & transactional OTP tools, custom billing systems, and cloud ERP solutions.' },
-      { q: 'Can I view live working demos and websites of YogTeck projects?', a: 'Yes, each project in our gallery includes live domain links (e.g. yogkart.com, mmrconstructions.in, techashvik.com, racks.yogteck.com) where you can experience the live platform directly.' },
-      { q: 'How does YogTeck ensure high website performance and speed?', a: 'We build with modern frameworks like Angular, Node.js, ASP.NET Core, and PostgreSQL, utilizing server-side prerendering, asset compression, and cloud CDN delivery.' }
-    ]
+    directAnswer: 'Yogteck engineers mission-critical web applications, e-commerce stores, real estate portals, WhatsApp marketing tools, and cloud ERP systems for growing businesses across India including YogKart, MMR Constructions, SoulGenie, HealthAndYoga, techAshvik, and Akash Racks.',
+    type: 'OurProjectsPage',
+    faqs: []
   },
 
   // ── 3. About ─────────────────────────────────────────────────────────────
@@ -283,12 +281,9 @@ const PAGES_DATA = [
     title: 'About Software Team & Firm | YogTeck Business Solution',
     description: 'Learn about YogTeck Business Solution, our software engineering team in Kanpur, core values, technical architecture, and customer-first software delivery.',
     h1: 'About YogTeck Business Solution & Engineering Team',
-    directAnswer: 'YogTeck Business Solution is a software development and digital transformation agency based in Kanpur, Uttar Pradesh. Founded to bridge the gap between enterprise software capabilities and growing Indian businesses, we engineer fast, secure, and scalable cloud solutions that solve operational bottlenecks.',
+    directAnswer: 'Yogteck Business Solutions is a software development and digital growth agency headquartered in Kanpur, Uttar Pradesh. Founded to bridge enterprise software capabilities with growing Indian businesses, we engineer fast, secure, and scalable web, app, and digital marketing solutions.',
     type: 'AboutPage',
-    faqs: [
-      { q: 'Who founded YogTeck and where is the development team based?', a: 'YogTeck was founded by engineering professionals and operates its primary software development hub from Kanpur Nagar, Uttar Pradesh.' },
-      { q: 'Does YogTeck provide post-deployment maintenance and updates?', a: 'Yes, every software deployment includes dedicated SLA support, server health monitoring, security patches, and incremental feature updates.' }
-    ]
+    faqs: []
   },
 
   // ── 3. Contact ───────────────────────────────────────────────────────────
@@ -297,12 +292,9 @@ const PAGES_DATA = [
     title: 'Contact Software Engineers | YogTeck Business Solution',
     description: 'Contact YogTeck in Kanpur for custom software, cloud ERP, or app development consultations. Speak directly with our software architects via call or email.',
     h1: 'Contact YogTeck Business Solution in Kanpur, India',
-    directAnswer: 'Contact YogTeck Business Solution directly for custom software proposals, live software demos, and technical architecture reviews. Our software engineering and support office is located in Kanpur, Uttar Pradesh, with direct phone and WhatsApp assistance available Monday to Saturday.',
+    directAnswer: 'Contact Yogteck Business Solutions directly for custom software proposals, web and Flutter app development, SEO, Meta Ads, and e-commerce onboarding consultations.',
     type: 'ContactPage',
-    faqs: [
-      { q: 'How quickly can I get a quotation for my software project?', a: 'We typically provide an initial scope breakdown, architecture recommendation, and price estimate within 24 to 48 hours of your requirement call.' },
-      { q: 'Can we schedule an in-person meeting in Kanpur?', a: 'Yes, client meetings can be scheduled at our registered office in Kanpur Nagar by appointment, or virtually via Google Meet.' }
-    ]
+    faqs: []
   },
 
   // ── 4. Blog ──────────────────────────────────────────────────────────────
@@ -311,11 +303,9 @@ const PAGES_DATA = [
     title: 'Engineering & Tech Insights | YogTeck Business Solution',
     description: 'Read technical guides, cloud architecture case studies, GST billing tips, and digital growth strategies published by the software engineering team at YogTeck.',
     h1: 'Engineering Blog, Tech Guides & Software Insights',
-    directAnswer: 'The YogTeck Engineering Blog publishes practical insights on cloud ERP architecture, custom web development, GST compliance workflows, WhatsApp business automation, and technical SEO best practices for growing businesses.',
-    type: 'CollectionPage',
-    faqs: [
-      { q: 'What topics does the YogTeck tech blog cover?', a: 'We publish articles covering Angular performance optimization, Node.js backend scalability, Indian GST billing automation, multi-warehouse stock management, and technical search visibility.' }
-    ]
+    directAnswer: 'The Yogteck Engineering Blog publishes practical insights on cloud ERP architecture, custom web development, GST compliance workflows, WhatsApp business automation, and technical SEO best practices for Indian businesses.',
+    type: 'BlogIndex',
+    faqs: []
   },
 
   // ── 4a. Blog: Website Development Cost in Kanpur ─────────────────────────
@@ -620,12 +610,10 @@ const PAGES_DATA = [
     title: 'YogTeck Tools | Smart AI-Powered Utilities',
     description: 'YogTeck Tools: Smart AI-powered tools to make your work easier. Try our AI Image Cleanup to remove unwanted objects with natural reconstruction.',
     h1: 'YogTeck Tools',
-    directAnswer: 'YogTeck Tools provides smart AI-powered utilities designed to automate workflows and enhance digital assets. Try our interactive AI Image Cleanup tool to remove unwanted objects, background clutter, and decorative elements with natural background reconstruction while preserving product details and watermarks.',
-    type: 'CollectionPage',
-    faqs: [
-      { q: 'Does AI Image Cleanup preserve product branding and watermarks?', a: 'Yes, YogTeck tools feature precision protection for original product packaging, typography, branding, and platform provenance watermarks.' },
-      { q: 'Can these tools be used for commercial product photos?', a: 'Yes, all images processed with YogTeck Tools can be downloaded in high-resolution PNG or JPG for e-commerce and retail catalogs.' }
-    ]
+    directAnswer: 'YogTeck Tools provides smart AI-powered utilities designed to automate workflows and enhance digital assets. Try our interactive AI Image Cleanup tool to remove unwanted objects and background clutter with natural reconstruction.',
+    type: 'ToolsIndex',
+    applicationCategory: 'MultimediaApplication',
+    faqs: []
   },
 
   // ── 18b. Tool: AI Image Cleanup ──────────────────────────────────────────
@@ -634,12 +622,10 @@ const PAGES_DATA = [
     title: 'AI Image Cleanup Tool | Smart Object Removal | YogTeck Tools',
     description: 'Remove unwanted objects and reconstruct natural backgrounds with YogTeck AI Image Cleanup. Product preservation guarantee and before/after slider.',
     h1: 'AI Image Cleanup Tool with Natural Background Reconstruction',
-    directAnswer: 'The YogTeck AI Image Cleanup tool automatically detects and allows manual brush selection of unwanted objects, decorative clutter, and background blemishes. It reconstructs natural background textures while strictly safeguarding original product packaging, typography, text, branding, and provenance watermarks.',
+    directAnswer: 'The YogTeck AI Image Cleanup tool automatically detects and allows manual brush selection of unwanted objects, decorative clutter, and background blemishes while preserving product packaging and details.',
     type: 'WebApplication',
     applicationCategory: 'MultimediaApplication',
-    faqs: [
-      { q: 'What file formats are supported?', a: 'The tool supports JPG, JPEG, PNG, and WEBP images up to 20MB with custom resizing options.' }
-    ]
+    faqs: []
   },
 
   // ── 19. Tool: WhatsApp Marketing Automation ──────────────────────────────
@@ -691,10 +677,8 @@ const PAGES_DATA = [
     description: 'Discover how YogTeck delivers tangible business value for clients like MMR Constructions, Yogkart Healthcare, and Business Web Solutions in India.',
     h1: 'Client Portfolio, Delivered Projects & Case Studies',
     directAnswer: 'YogTeck has engineered and deployed mission-critical software solutions for growing enterprises across real estate, healthcare e-commerce, and corporate trade directories. Explore our verified client implementations and real-world software case studies.',
-    type: 'CollectionPage',
-    faqs: [
-      { q: 'Can we contact existing YogTeck clients for references?', a: 'Client references can be arranged upon request and mutual consent following an initial discovery consultation.' }
-    ]
+    type: 'ClientsIndex',
+    faqs: []
   },
 
   // ── 23. Client: MMR Constructions ────────────────────────────────────────
@@ -1095,50 +1079,238 @@ const PAGES_DATA = [
 ];
 
 // ══════════════════════════════════════════════════════════════════════════
-// BUILD JSON-LD STRUCTURED DATA (@graph)
+// BUILD JSON-LD STRUCTURED DATA (@graph) — India-Focused Single Source of Truth
 // ══════════════════════════════════════════════════════════════════════════
 function generateJsonLd(page) {
   const pageUrl = page.path ? `${DOMAIN}/${page.path}` : `${DOMAIN}/`;
   const graph = [WEBSITE_SCHEMA_NODE, ORG_SCHEMA_NODE];
 
-  // 1. Homepage: full Service + OfferCatalog + LocalBusiness HQ details
+  // 1. Homepage: Core Services + OfferCatalog
   if (page.path === '') {
     graph.push(CORE_SERVICES_NODE);
   }
 
-  // 2. Kanpur HQ Location Page: ProfessionalService with geo & hours
-  if (page.isHeadquarters) {
+  // 2. AboutPage & ContactPage
+  if (page.type === 'AboutPage') {
     graph.push({
-      '@type': 'ProfessionalService',
-      '@id': `${DOMAIN}/#localbusiness`,
-      name: 'Yogteck Business Solutions',
-      alternateName: ['Yogteck', 'YogTeck', 'yogteck.com', 'Eogtech'],
+      '@type': 'AboutPage',
+      '@id': `${pageUrl}#webpage`,
       url: pageUrl,
-      image: `${DOMAIN}/assets/images/hero-bg.jpg`,
-      telephone: '+91-8299209905',
-      email: 'yogteck@gmail.com',
-      priceRange: '₹₹',
-      address: ORG_SCHEMA_NODE.address,
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: '26.4499',
-        longitude: '80.3319'
-      },
-      openingHoursSpecification: [
+      name: page.title,
+      description: page.description,
+      inLanguage: 'en-IN',
+      about: { '@id': `${DOMAIN}/#localbusiness` },
+      isPartOf: { '@id': `${DOMAIN}/#website` }
+    });
+  }
+
+  if (page.type === 'ContactPage') {
+    graph.push({
+      '@type': 'ContactPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: page.title,
+      description: page.description,
+      inLanguage: 'en-IN',
+      mainEntity: { '@id': `${DOMAIN}/#localbusiness` },
+      isPartOf: { '@id': `${DOMAIN}/#website` }
+    });
+  }
+
+  // 3. PricingPage: OfferCatalog with verified INR pricing
+  if (page.type === 'PricingPage') {
+    graph.push({
+      '@type': 'OfferCatalog',
+      '@id': `${pageUrl}#offer-catalog`,
+      name: 'Yogteck Business Solutions Pricing & Plans (INR)',
+      url: pageUrl,
+      itemListElement: [
         {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-          opens: '09:30',
-          closes: '19:00'
+          '@type': 'Offer',
+          name: 'Starter Website',
+          description: 'A ready 5-page website for your business',
+          price: '9999',
+          priceCurrency: 'INR',
+          availability: 'https://schema.org/InStock',
+          url: pageUrl,
+          seller: { '@id': `${DOMAIN}/#localbusiness` },
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Starter Website',
+            description: '5-page website, Website designing, Free domain, Free web hosting.',
+            provider: { '@id': `${DOMAIN}/#localbusiness` }
+          }
+        },
+        {
+          '@type': 'Offer',
+          name: 'Custom Website',
+          description: 'A fully customized website built around your needs',
+          price: '29999',
+          priceCurrency: 'INR',
+          availability: 'https://schema.org/InStock',
+          url: pageUrl,
+          seller: { '@id': `${DOMAIN}/#localbusiness` },
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Custom Website',
+            description: 'Fully customized website, All features built in, Free domain, Free web hosting, Unlimited bandwidth.',
+            provider: { '@id': `${DOMAIN}/#localbusiness` }
+          }
+        },
+        {
+          '@type': 'Offer',
+          name: 'Business Suite',
+          description: 'Website, software, app and marketing from one team',
+          price: '60000',
+          priceCurrency: 'INR',
+          availability: 'https://schema.org/InStock',
+          url: pageUrl,
+          seller: { '@id': `${DOMAIN}/#localbusiness` },
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Business Suite',
+            description: 'All services free for 1 year, Custom modules and ERP software, Mobile app, SEO, Digital marketing.',
+            provider: { '@id': `${DOMAIN}/#localbusiness` }
+          }
         }
-      ],
-      parentOrganization: {
-        '@id': `${DOMAIN}/#organization`
+      ]
+    });
+  }
+
+  // 4. Courses Page: ItemList of Course nodes
+  if (page.type === 'Course') {
+    const coursesList = [
+      { name: 'ASP.NET Core, C# & Node.js Backend Engineering', description: 'Hands-on backend training in ASP.NET Core, C#, Node.js, Express REST APIs, JWT authentication, and clean server architecture.' },
+      { name: 'Angular & TypeScript Frontend Development', description: 'Component-driven Angular, TypeScript, HTML5, CSS3, Bootstrap, and responsive UI architecture for production web apps.' },
+      { name: 'Flutter & Android Mobile App Development', description: 'Cross-platform Flutter mobile development with REST API synchronization, local SQLite storage, and UPI/payment integration.' },
+      { name: 'PostgreSQL, SQL & Database Design', description: 'Relational schema design, 1NF–3NF normalization, complex SQL JOINs, indexing, and ACID transactions in PostgreSQL.' },
+      { name: 'AWS, Linux VPS & Cloud Deployment', description: 'Production application hosting, SSL configuration, reverse proxies, CI/CD, and cloud server administration.' },
+      { name: '6 Months Internship — Live Software Project Training', description: 'Practical 6-month software development internship working on live frontend, backend, API, and database workflows.' },
+      { name: '12 Months Internship — Live Software Project Training', description: 'Extended 12-month full-stack software engineering internship covering architecture, APIs, database scaling, and cloud deployment.' }
+    ];
+    graph.push({
+      '@type': 'ItemList',
+      '@id': `${pageUrl}#courses`,
+      name: 'Yogteck Technical Training & Internship Courses',
+      itemListElement: coursesList.map((course, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Course',
+          name: course.name,
+          description: course.description,
+          inLanguage: 'en-IN',
+          provider: { '@id': `${DOMAIN}/#localbusiness` }
+        }
+      }))
+    });
+  }
+
+  // 5. Our Projects Gallery: CollectionPage + ItemList
+  if (page.type === 'OurProjectsPage') {
+    const projectItems = [
+      { title: 'YogKart Natural Wellness & E-Commerce Storefront', url: 'https://yogkart.com', summary: 'Full-featured consumer e-commerce storefront with real-time cart sync, automated GST invoices, COD, and UPI checkout.' },
+      { title: 'MMR Constructions & Developers Real Estate Portal', url: 'https://mmrconstructions.in', summary: 'Enterprise real estate and infrastructure portal showcasing residential townships and plotting layouts in Uttar Pradesh.' },
+      { title: 'Smart Rack Solutions — Retail & Warehouse Display Racks', url: 'https://racks.yogteck.com/', summary: 'Commercial and supermarket shelving catalog and quotation portal in Kanpur Nagar.' },
+      { title: 'LoomLead Real Estate CRM & Lead Generation SaaS', url: 'https://yogteck.com/products/saas-platform', summary: 'Executive sales CRM, revenue analytics dashboard, and automated WhatsApp follow-up SaaS platform.' },
+      { title: 'techAshvik Custom IT Solutions & WhatsApp Automation', url: 'https://techashvik.com', summary: 'WhatsApp automation, transactional OTP delivery APIs, and bulk messaging platform.' },
+      { title: 'HealthAndYoga Global Wellness Portal', url: 'https://healthandyoga.com', summary: 'Holistic healthcare and ayurvedic wellness e-commerce storefront.' },
+      { title: 'SoulGenie Medical & Wellness Export Store', url: 'https://soulgenie.com', summary: 'B2B wholesale and D2C wellness export e-commerce portal.' }
+    ];
+    graph.push({
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#collection`,
+      url: pageUrl,
+      name: page.title,
+      description: page.description,
+      inLanguage: 'en-IN',
+      about: { '@id': `${DOMAIN}/#localbusiness` },
+      isPartOf: { '@id': `${DOMAIN}/#website` },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: projectItems.map((p, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'CreativeWork',
+            name: p.title,
+            url: p.url,
+            description: p.summary,
+            creator: { '@id': `${DOMAIN}/#localbusiness` }
+          }
+        }))
       }
     });
   }
 
-  // 3. Breadcrumbs
+  // 6. Clients Index: CollectionPage + ItemList
+  if (page.type === 'ClientsIndex') {
+    const clientsList = [
+      { name: 'MMR Constructions & Developer Private Limited', url: 'https://mmrconstructions.in', description: 'Premier residential layouts, commercial developments & township infrastructure web portal.' },
+      { name: 'Akash Racks', url: 'https://racks.yogteck.com/', description: 'Display and storage rack installation portal for malls, supermarkets, and warehouses.' },
+      { name: 'YogKart', url: 'https://yogkart.com', description: 'Omnichannel consumer e-commerce storefront & mobile app.' },
+      { name: 'HealthAndYoga', url: 'https://healthandyoga.com', description: 'Holistic healthcare, yoga wellness & ayurvedic e-commerce portal.' },
+      { name: 'SoulGenie', url: 'https://soulgenie.com', description: 'Medical & wellness supplies export commerce portal.' },
+      { name: 'techAshvik', url: 'https://techashvik.com', description: 'WhatsApp digital marketing & transactional OTP verification platform.' },
+      { name: 'Yogkart Healthcare Private Limited', url: 'https://yogkart.com', description: 'Pan-India healthcare & wellness e-commerce infrastructure.' }
+    ];
+    graph.push({
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#collection`,
+      url: pageUrl,
+      name: page.title,
+      description: page.description,
+      inLanguage: 'en-IN',
+      about: { '@id': `${DOMAIN}/#localbusiness` },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: clientsList.map((c, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'CreativeWork',
+            name: c.name,
+            url: c.url,
+            description: c.description,
+            creator: { '@id': `${DOMAIN}/#localbusiness` }
+          }
+        }))
+      }
+    });
+  }
+
+  // 7. Client Case Studies: Article
+  if (page.type === 'Article') {
+    graph.push({
+      '@type': 'Article',
+      '@id': `${pageUrl}#article`,
+      headline: page.h1,
+      description: page.description,
+      image: `${DOMAIN}/assets/images/hero-bg.jpg`,
+      inLanguage: 'en-IN',
+      author: { '@id': `${DOMAIN}/#localbusiness` },
+      publisher: { '@id': `${DOMAIN}/#localbusiness` },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': pageUrl
+      }
+    });
+  }
+
+  // 8. Blog Index: Blog
+  if (page.type === 'BlogIndex') {
+    graph.push({
+      '@type': 'Blog',
+      '@id': `${pageUrl}#blog`,
+      name: 'Yogteck Business Solutions Engineering & Growth Blog',
+      url: pageUrl,
+      inLanguage: 'en-IN',
+      description: page.description,
+      publisher: { '@id': `${DOMAIN}/#localbusiness` }
+    });
+  }
+
+  // 9. Breadcrumbs
   const breadcrumbItems = [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${DOMAIN}/` }
   ];
@@ -1173,7 +1345,7 @@ function generateJsonLd(page) {
     itemListElement: breadcrumbItems
   });
 
-  // 4. Service Schema (individual Service & Location-Service pages)
+  // 10. Service Schema (individual Service & Location-Service pages — India only)
   if (page.type === 'Service') {
     graph.push({
       '@type': 'Service',
@@ -1182,8 +1354,9 @@ function generateJsonLd(page) {
       alternateName: ['Yogteck', 'Yogteck Business Solutions', 'Eogtech'],
       description: page.description,
       url: pageUrl,
+      inLanguage: 'en-IN',
       provider: {
-        '@id': `${DOMAIN}/#organization`
+        '@id': `${DOMAIN}/#localbusiness`
       },
       areaServed: page.path.includes('lucknow') ? [{ '@type': 'City', name: 'Lucknow' }] :
                   page.path.includes('raebareli') ? [{ '@type': 'City', name: 'Raebareli' }] :
@@ -1193,7 +1366,8 @@ function generateJsonLd(page) {
                     { '@type': 'Country', name: 'India' },
                     { '@type': 'State', name: 'Uttar Pradesh' },
                     { '@type': 'City', name: 'Kanpur' },
-                    { '@type': 'City', name: 'Lucknow' }
+                    { '@type': 'City', name: 'Lucknow' },
+                    { '@type': 'City', name: 'Raebareli' }
                   ],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -1212,7 +1386,30 @@ function generateJsonLd(page) {
     });
   }
 
-  // 5. SoftwareApplication Schema
+  // 11. Tools Index / WebApplication (AI Image Cleanup — genuinely free)
+  if (page.type === 'ToolsIndex' || page.type === 'WebApplication') {
+    graph.push({
+      '@type': 'WebApplication',
+      '@id': `${pageUrl}#webapp`,
+      name: 'YogTeck AI Image Cleanup',
+      applicationCategory: page.applicationCategory || 'MultimediaApplication',
+      operatingSystem: 'Web, All Modern Browsers',
+      inLanguage: 'en-IN',
+      url: pageUrl,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'INR',
+        availability: 'https://schema.org/InStock'
+      },
+      description: page.description,
+      provider: {
+        '@id': `${DOMAIN}/#localbusiness`
+      }
+    });
+  }
+
+  // 12. SoftwareApplication Schema (Products & Legacy Enterprise Tools — Custom INR quotation)
   if (page.type === 'SoftwareApplication') {
     graph.push({
       '@type': 'SoftwareApplication',
@@ -1220,20 +1417,24 @@ function generateJsonLd(page) {
       name: page.h1,
       applicationCategory: page.applicationCategory || 'BusinessApplication',
       operatingSystem: 'Web, Android, Windows, Cloud',
+      inLanguage: 'en-IN',
+      url: pageUrl,
       offers: {
         '@type': 'Offer',
-        price: '0',
         priceCurrency: 'INR',
-        description: 'Custom quotation and monthly subscription plans'
+        availability: 'https://schema.org/InStock',
+        url: pageUrl,
+        description: 'Custom quotation and monthly/annual INR subscription plans in India.',
+        seller: { '@id': `${DOMAIN}/#localbusiness` }
       },
       description: page.description,
-      publisher: {
-        '@id': `${DOMAIN}/#organization`
+      creator: {
+        '@id': `${DOMAIN}/#localbusiness`
       }
     });
   }
 
-  // 6. BlogPosting Schema
+  // 13. BlogPosting Schema
   if (page.type === 'BlogPosting') {
     graph.push({
       '@type': 'BlogPosting',
@@ -1241,6 +1442,7 @@ function generateJsonLd(page) {
       headline: page.h1,
       description: page.description,
       image: `${DOMAIN}/assets/images/hero-bg.jpg`,
+      inLanguage: 'en-IN',
       datePublished: '2026-10-24',
       dateModified: '2026-10-28',
       author: {
@@ -1249,7 +1451,7 @@ function generateJsonLd(page) {
         jobTitle: 'Founder & Lead Architect, YogTeck'
       },
       publisher: {
-        '@id': `${DOMAIN}/#organization`
+        '@id': `${DOMAIN}/#localbusiness`
       },
       mainEntityOfPage: {
         '@type': 'WebPage',
@@ -1258,7 +1460,7 @@ function generateJsonLd(page) {
     });
   }
 
-  // 7. FAQPage Schema
+  // 14. FAQPage Schema (ONLY emitted when page visibly renders FAQs!)
   if (page.faqs && page.faqs.length > 0) {
     graph.push({
       '@type': 'FAQPage',

@@ -80,8 +80,8 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     ];
 
     const breadcrumbSchema = {
-      "@context": "https://schema.org",
       "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl}#breadcrumb`,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -105,40 +105,28 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     };
 
     const softwareSchema = {
-      "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": `YogTeck ${data.title}`,
+      "@id": `${canonicalUrl}#software`,
+      "name": `Yogteck ${data.title}`,
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web, Cloud, Windows, macOS, Android, iOS",
+      "inLanguage": "en-IN",
       "url": canonicalUrl,
       "description": data.metaDescription,
       "offers": {
-        "@type": "AggregateOffer",
+        "@type": "Offer",
         "priceCurrency": "INR",
-        "lowPrice": "0",
-        "offerCount": "3"
+        "availability": "https://schema.org/InStock",
+        "url": canonicalUrl,
+        "description": "Custom quotation and monthly/annual INR subscription plans in India.",
+        "seller": { "@id": "https://yogteck.com/#localbusiness" }
       },
-      "creator": {
-        "@type": "Organization",
-        "name": "Yogteck Business Solution",
-        "url": "https://yogteck.com/",
-        "logo": "https://yogteck.com/favicon-512x512.png",
-        "telephone": "+91-8299209905",
-        "email": "yogteck@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "302/2, Mangla Vihar 2, New PAC Line",
-          "addressLocality": "Kanpur Nagar",
-          "addressRegion": "Uttar Pradesh",
-          "postalCode": "208015",
-          "addressCountry": "IN"
-        }
-      }
+      "creator": { "@id": "https://yogteck.com/#localbusiness" }
     };
 
     const faqSchema = {
-      "@context": "https://schema.org",
       "@type": "FAQPage",
+      "@id": `${canonicalUrl}#faq`,
       "mainEntity": data.faqs.map(faq => ({
         "@type": "Question",
         "name": faq.question,

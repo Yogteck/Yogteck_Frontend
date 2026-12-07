@@ -94,7 +94,7 @@ export class ClientsPageComponent implements OnInit, OnDestroy {
       "about": { "@id": "https://yogteck.com/#localbusiness" },
       "mainEntity": {
         "@type": "ItemList",
-        "itemListElement": this.clients.map((c, idx) => ({
+        "itemListElement": this.clientsList.map((c, idx) => ({
           "@type": "ListItem",
           "position": idx + 1,
           "item": {
